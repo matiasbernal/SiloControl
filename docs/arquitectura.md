@@ -6,7 +6,7 @@
  Silobolsa (3 nodos, uno cada ~20 m)
    │  CO2 · temperatura · humedad · batería · acelerómetro, una lectura por hora
    │
-   ├── normal (en vivo) ──► LoRa 915 MHz ──► Gateway en el casco ──► WiFi (Starlink/4G) ──► Nube
+   ├── normal (en vivo) ──► LoRa 915 MHz ──► Gateway cooperativa ─► WiFi (Starlink/4G) ──► Nube
    │                        (km de alcance)   confirma con ACK          POST HTTP
    │
    └── gateway caído ─────► guarda en flash (hasta 3000 lecturas por sensor)
@@ -17,7 +17,7 @@
  Nube: deduplica por sensor@t · evalúa reglas de alerta · tablero web · aviso por WhatsApp
 ```
 
-**LoRa es el canal principal:** con la antena del gateway en altura, un solo gateway cubre en general todas las bolsas del campo. Si algún lote queda lejos, se suma un repetidor LoRa solar. **Bluetooth es el respaldo:** el ESP32 del nodo ya lo trae, así que no agrega costo, y permite sacar los datos aunque el gateway esté caído.
+**LoRa es el canal principal.** El gateway lo instala la cooperativa o el acopio de la zona, con la antena en altura (por ejemplo, en la planta de silos), y cubre los campos de alrededor a varios km. Es una **red compartida**: cada productor paga un abono por bolsa, sin mínimo, y no instala infraestructura. Si algún campo queda lejos, se suma un repetidor LoRa solar o un gateway más. **Bluetooth es el respaldo:** el ESP32 del nodo ya lo trae, así que no agrega costo, y permite sacar los datos aunque el gateway esté caído.
 
 El QR pegado en la bolsa nunca cambia: solo contiene el link fijo `silocontrol.app/b/<ID>`. Los datos viven en la nube; el QR solo identifica la bolsa.
 
@@ -62,7 +62,7 @@ Las alertas urgentes se mandan por WhatsApp al productor (en la demo, simulado).
 | Componente | Hardware / tecnología | Estado |
 |---|---|---|
 | Nodo sensor | ESP32 + LoRa (Heltec WiFi LoRa 32 o TTGO LoRa32), NDIR de CO2 de rango alto, sensor de temperatura y humedad, acelerómetro con interrupción, batería | Sketch de referencia en `firmware/node/`, **sin probar en placa**. Modelo de CO2 a confirmar contra la hoja de datos |
-| Gateway | ESP32 + LoRa con WiFi al router del casco | Sketch de referencia en `firmware/gateway/`, **sin probar en placa** |
+| Gateway | ESP32 + LoRa con WiFi o 4G, instalado por la cooperativa o el acopio y compartido entre los productores de la zona | Sketch de referencia en `firmware/gateway/`, **sin probar en placa** |
 | Nube | Recibe POST, deduplica, evalúa reglas | Simulada en el navegador |
 | App del productor | Web móvil offline-first: lista, ficha, QR, Bluetooth, inspección, retiro, alta | Prototipo funcionando (simulado) |
 | Tablero | Stock, valor, mapa, alertas, gráfico de CO2, inventario, retiros | Prototipo funcionando (simulado) |

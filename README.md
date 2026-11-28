@@ -10,17 +10,44 @@ En Argentina se guarda una parte enorme de la cosecha en silobolsas en el campo.
 
 ## Para quién es
 
-**Para el pequeño productor, el que tiene menos de 8 o 10 silobolsas.**
+**Para el pequeño productor, el que tiene pocas silobolsas (de 1 a 10).**
 
-Los servicios de monitoreo que existen hoy, como el de Prosegur, piden contratar un mínimo de 30 lanzas (los sensores que se clavan en la bolsa) y cobran unos 7 USD de suscripción por lanza. En la práctica hacen falta al menos 10 silobolsas para poder contratarlos. El productor chico queda afuera: hoy no tiene forma de saber qué pasa con su cereal dentro de la bolsa hasta que va a mirarla.
+El monitoreo de silobolsas con sensores ya existe, pero está pensado para el productor grande. El servicio de IOF con Prosegur, por ejemplo, pide comprar un mínimo de 30 lanzas (3 o 4 por bolsa, o sea unas 8 a 10 silobolsas) y cobra entre 10 y 12,5 USD por mes por cada lanza ([CREA, 2022](https://www.contenidoscrea.org.ar/empresa/sensores-remotos-un-custodio-los-silobolsas-n5326116)). El productor que tiene 2 o 3 bolsas queda afuera: hoy no tiene forma de saber qué pasa con su cereal dentro de la bolsa hasta que va a mirarla.
 
-El costo del hardware por lanza es parecido al de los servicios actuales. La diferencia de SiloControl es el modelo: **un abono mensual por el servicio, sin mínimo de bolsas ni de lanzas**, que sirve igual con una sola silobolsa. Un solo gateway cubre todo el campo y la app corre en el celular que el productor ya tiene.
+## El modelo: una red compartida con la cooperativa
+
+La parte cara de un sistema de monitoreo es la red: el gateway, su antena y la conexión a internet. Para un productor con pocas bolsas no cierra pagarla solo.
+
+En SiloControl **la red la pone la cooperativa o el acopio de la zona**. Instala un gateway LoRa en altura (por ejemplo, en la planta de silos) que cubre los campos de alrededor, a varios km. Cada productor de la zona:
+
+- compra o alquila solo las lanzas de sus bolsas,
+- paga **un abono mensual por bolsa, sin mínimo**: sirve igual con una sola silobolsa,
+- no instala ni mantiene infraestructura, y usa la app en el celular que ya tiene.
+
+La cooperativa también gana: conoce el grano que le van a entregar sus socios y en qué estado está, puede anticipar problemas de calidad y ofrecer el servicio como beneficio para sus socios.
+
+## Qué ya existe y en qué nos diferenciamos
+
+| Quién | Qué ofrece | A quién apunta |
+|---|---|---|
+| [IOF + Prosegur](https://www.contenidoscrea.org.ar/empresa/sensores-remotos-un-custodio-los-silobolsas-n5326116) | Lanzas instaladas por técnicos, monitoreo 24 h, seguro contra robo | Mínimo de 30 lanzas |
+| [Wiagro](https://www.agrositio.com.ar/noticia/242393-del-campo-al-celular-llega-el-silobolsa-inteligente-con-monitoreo-satelital-247.html) (también con IpesaSilo, bolsa con sensores de fábrica) | Sensores autoinstalables con conexión satelital, alertas por mail o Telegram | Conectividad satelital por dispositivo |
+| [UTelemetry](https://www.infocampo.com.ar/de-las-silobolsas-al-gasoil-y-los-suelos-la-plataforma-que-mide-todas-las-variables-del-campo-en-un-solo-tablero/) | Lanzas "llave en mano" dentro de una plataforma para todo el campo | Establecimientos grandes |
+| [SiloReal](https://www.latamfintech.co/articles/fintech-argentina-siloreal-levanta-us-2-5m-para-digitalizar-activos-del-agro-y-ampliar-el-acceso-al-financiamiento) | Verificación de granos para acceder a crédito y seguros | Empresas y financiadores |
+
+Medir CO2, temperatura y humedad ya lo hacen otros. Lo nuestro es **cómo llega al productor chico**:
+
+- **Sin mínimo y por bolsa**, con la red pagada entre todos a través de la cooperativa.
+- **Sin costo de conectividad por sensor:** LoRa usa una red propia en vez de un abono satelital o celular por dispositivo.
+- **Stock en toneladas y retiros** en la misma app, no solo alertas.
+- **Alertas urgentes por WhatsApp**, el canal que el productor ya usa.
+- **Respaldo por Bluetooth:** si se cae el gateway, el dato no se pierde.
 
 ## La solución
 
 Tres sensores por bolsa miden **CO2, temperatura, humedad, batería y movimiento** una vez por hora.
 
-- Los datos viajan solos y en vivo por **LoRa** (km de alcance) a un gateway en el casco, y de ahí a la nube. En la mayoría de los campos un solo gateway cubre todas las bolsas.
+- Los datos viajan solos y en vivo por **LoRa** (km de alcance) al gateway de la cooperativa, y de ahí a la nube. Un gateway en altura cubre los campos de alrededor.
 - **Respaldo:** si el gateway se cae (por ejemplo, una tormenta corta la luz o internet), los sensores guardan las lecturas en su memoria y el **celular las descarga por Bluetooth** al pasar cerca. El dato no se pierde. La app es offline-first: todo queda en cola y se sube solo cuando vuelve la señal, sin duplicados.
 
 El productor ve en el celular el estado de cada bolsa, recibe **alertas** (rotura, deterioro, movimiento, batería, días embolsada) y lleva el **stock en toneladas** y su valor estimado.

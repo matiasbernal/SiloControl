@@ -96,7 +96,7 @@ export default function PhoneApp({ S, act }: Props) {
     body = (
       <>
         <h2>Mis silobolsas</h2>
-        <div className="sub">Juan Pérez · Campo La Esperanza</div>
+        <div className="sub">Juan Pérez · Campo La Esperanza · socio de la cooperativa</div>
         <button className="pri big" onClick={() => go("scan")}>
           Escanear QR de una bolsa
         </button>
@@ -250,7 +250,7 @@ export default function PhoneApp({ S, act }: Props) {
             <dt>Última inspección</dt>
             <dd>{ago(b.insp, S.t)}</dd>
             <dt>Enlace de sensores</dt>
-            <dd>LoRa en vivo · Bluetooth de respaldo</dd>
+            <dd>Red LoRa de la cooperativa · Bluetooth de respaldo</dd>
             <dt>Batería mínima</dt>
             <dd>{Math.min(...b.nodes.map((n) => Math.round(n.bat)))}%</dd>
             <dt>Valor estimado</dt>
@@ -345,7 +345,7 @@ export default function PhoneApp({ S, act }: Props) {
           </div>
           <input type="hidden" name="link" value="lora" />
           <div className="sub" style={{ marginTop: 10 }}>
-            Se instalan 3 sensores LoRa. Mandan solos al gateway del casco.
+            Se instalan 3 sensores LoRa. Mandan solos por la red LoRa de la cooperativa. Se suma al abono, sin mínimo.
           </div>
           <button className="pri big" type="submit">
             Guardar y generar QR

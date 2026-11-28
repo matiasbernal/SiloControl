@@ -37,7 +37,7 @@ export default function FieldMap({ S, onPick }: { S: SimState; onPick: (id: stri
       <path d="M110 330V270" stroke="#333" strokeWidth="3" />
       <circle cx="110" cy="268" r="6" fill={S.gw ? "#e0ac2b" : "#d7372b"} />
       <text x="120" y="290" fontSize="13" fontWeight="700" fill="#1d2a20">
-        Casco + gateway {S.gw ? "(online)" : "(caído)"}
+        Red LoRa de la cooperativa {S.gw ? "(online)" : "(caída)"}
       </text>
       {S.bags.map((b) => {
         const st = status(S, b.id),

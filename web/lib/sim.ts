@@ -252,7 +252,7 @@ export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed =
   log(
     S,
     "nube",
-    "Sistema iniciado. 8 bolsas, 24 sensores. Todas dentro del alcance del gateway LoRa. Bluetooth queda de respaldo si el gateway se cae.",
+    "Sistema iniciado. 8 bolsas, 24 sensores. Todas dentro de la red LoRa de la cooperativa. Bluetooth queda de respaldo si el gateway se cae.",
   );
   S.prev = { ...S.cnt };
   return S;

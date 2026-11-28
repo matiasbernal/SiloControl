@@ -118,8 +118,8 @@ export default function DemoPanel({ S, act, onReset }: Props) {
             {nf(S.cnt.lora)}
           </div>
           <div className={`nd ${S.gw ? "" : "down"}`}>
-            <b>Gateway en el casco</b>
-            {S.gw ? "online (Starlink o 4G)" : "sin conexión"}
+            <b>Gateway de la cooperativa</b>
+            {S.gw ? "red compartida, online" : "sin conexión"}
           </div>
           <div className={`ar ${S.gw && d.lora > 0 ? "on" : ""}`}>Internet</div>
           <div className="nd">

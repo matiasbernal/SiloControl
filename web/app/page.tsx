@@ -59,7 +59,7 @@ export default function Home() {
         <div>
           <h1>SiloControl</h1>
           <p>
-            Sensores dentro de cada silobolsa, gateway LoRa en el casco y el celular como puente donde no hay señal. El
+            Monitoreo de silobolsas para el productor chico, sin mínimo: sensores en cada bolsa y una red LoRa compartida que pone la cooperativa. El
             productor ve el estado de cada bolsa, recibe alertas y lleva el stock en toneladas.
           </p>
         </div>

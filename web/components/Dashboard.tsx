@@ -71,7 +71,7 @@ export default function Dashboard({ S, act, onPick }: Props) {
               <i className="dot stale" />
               Sin datos recientes
             </span>
-            <span>Todas las bolsas dentro del alcance del gateway LoRa</span>
+            <span>Todas las bolsas dentro del alcance de la red LoRa de la cooperativa</span>
           </div>
         </div>
         <div className="card">

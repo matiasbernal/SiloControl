@@ -1,7 +1,8 @@
-// SiloControl: gateway LoRa en el casco del campo.
+// SiloControl: gateway LoRa de la red compartida.
 //
 // CÓDIGO DE REFERENCIA, NO PROBADO EN UNA PLACA. Escrito durante el hackathon.
 //
+// Lo instala la cooperativa o el acopio de la zona y lo comparten los productores.
 // Placa: ESP32 con radio LoRa (misma familia que el nodo), alimentado y con
 // internet por WiFi (router con Starlink o 4G). Recibe los paquetes de los nodos,
 // confirma cada uno con "ACK <sensor>@<t>" y los reenvía a la nube con un POST HTTP.
@@ -16,7 +17,7 @@
 #include <ArduinoJson.h>
 #include <vector>
 
-#define WIFI_SSID     "campo-casco"
+#define WIFI_SSID     "cooperativa-planta"
 #define WIFI_PASS     "cambiar"
 #define CLOUD_URL     "https://api.silocontrol.example/lecturas"  // endpoint de ejemplo
 #define LORA_FREQ     915E6
