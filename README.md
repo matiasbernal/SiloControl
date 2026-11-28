@@ -2,7 +2,9 @@
 
 **Monitoreo de silobolsas desde el celular.** Hecho en el hackathon de Aleph Rosario 2026 (tema agro).
 
-🔗 **Demo:** https://matiasbernal.github.io/SiloControl/
+🔗 **App (con base de datos):** https://silocontrol.vercel.app
+
+🔗 **Demo sin base (respaldo):** https://matiasbernal.github.io/SiloControl/
 
 ## El problema
 
@@ -60,7 +62,10 @@ La clave técnica: cuando una bolsa se rompe entra aire y **el CO2 cae**; cuando
 - **Tablero:** toneladas por grano, valor del stock, mapa del campo con el alcance del gateway, feed de alertas, gráfico de CO2 de 96 h con umbrales, inventario e historial de retiros.
 - **Panel de demo:** pausar y acelerar el tiempo, romper una bolsa, iniciar deterioro, animal sobre la bolsa, tormenta que tira el gateway, quitar la señal al celular, diagrama de cómo viaja cada dato y registro del sistema.
 
-Todo corre en el navegador: la nube, los sensores y los datos son **simulados**. No hay backend, login ni WhatsApp real.
+**Qué es real y qué es simulado.** No hay hardware todavía, así que el MVP es la app:
+
+- **Real (base de datos en Vercel + Neon Postgres):** las bolsas, el stock en toneladas, las inspecciones, los retiros, las altas y los precios. Cada carga se guarda primero en el celular y se sube a la API cuando hay conexión; el id lo genera el celular, así que un reintento nunca duplica.
+- **Simulado en el navegador:** las lecturas de los sensores (CO2, temperatura, humedad), la red LoRa, el gateway, la descarga por Bluetooth y el aviso de WhatsApp. No hay login (un solo productor).
 
 ## Hardware
 
@@ -76,12 +81,16 @@ npm install
 npm run dev
 ```
 
-Abrir http://localhost:3000. Stack: Next.js 16 + TypeScript + Tailwind, exportado como sitio estático. El deploy a GitHub Pages corre solo con cada push a `main` ([workflow](.github/workflows/pages.yml)). El motor de simulación está en [`web/lib/sim.ts`](web/lib/sim.ts).
+Para usar la base, crear `web/.env.local` con `DATABASE_URL` (Postgres de Neon). Sin esa variable la app abre igual, en modo demo.
+
+Abrir http://localhost:3000. Stack: Next.js 16 + TypeScript + Tailwind; API con route handlers de Next y Neon Postgres. Cada push a `main` publica en Vercel y en GitHub Pages ([workflow](.github/workflows/pages.yml), versión estática sin API). El motor de simulación está en [`web/lib/sim.ts`](web/lib/sim.ts) y la API en [`web/app/api/`](web/app/api/).
 
 ## Estructura
 
 ```
 web/                 app del productor + tablero + panel de demo
+  app/api/           API: bolsas, cargas del celular, precios, reset
+  lib/db.ts          tablas y consultas (Neon Postgres)
   lib/sim.ts         motor de simulación (TypeScript puro)
   components/        PhoneApp, Dashboard, FieldMap, Co2Chart, DemoPanel, Qr
 firmware/node/       sketch del nodo sensor (sin probar en placa)
