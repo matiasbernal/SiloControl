@@ -139,9 +139,9 @@ export default function Dashboard({ S, act, onPick, onPrices }: Props) {
                 <th>Grano</th>
                 <th className="r">Toneladas</th>
                 <th className="r">Días</th>
-                <th className="r">CO2 máx.</th>
-                <th>Último dato</th>
-                <th>Enlace</th>
+                <th className="r hide-m">CO2 máx.</th>
+                <th className="hide-m">Último dato</th>
+                <th className="hide-m">Enlace</th>
                 <th>Estado</th>
               </tr>
             </thead>
@@ -166,9 +166,9 @@ export default function Dashboard({ S, act, onPick, onPrices }: Props) {
                     <td>{b.grano}</td>
                     <td className="r">{nf(b.tn)}</td>
                     <td className="r">{Math.round((S.t - b.emb) / DAY)}</td>
-                    <td className="r">{mx ? nf(mx) : "-"}</td>
-                    <td>{ago(lt, S.t)}</td>
-                    <td>{S.gw ? "LoRa" : "Sin gateway"}</td>
+                    <td className="r hide-m">{mx ? nf(mx) : "-"}</td>
+                    <td className="hide-m">{ago(lt, S.t)}</td>
+                    <td className="hide-m">{S.gw ? "LoRa" : "Sin gateway"}</td>
                     <td>
                       <span className={`chip ${st}`}>{LBL[st]}</span>
                     </td>
