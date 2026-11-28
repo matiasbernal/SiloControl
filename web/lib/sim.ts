@@ -410,7 +410,7 @@ function applyOp(S: SimState, it: ManualOp) {
   if (it.k === "alta") {
     const n = S.bags.length + 1,
       id = "B-" + pad(n);
-    const nb = mkBag(id, it.grano, it.tn, it.hum, 0, 300 + ((n * 37) % 80), 250 + ((n * 23) % 70), it.link, 0);
+    const nb = mkBag(id, it.grano, it.tn, it.hum, 0, 180 + ((n * 37) % 100), 315 + ((n * 7) % 25), it.link, 0);
     nb.emb = it.t;
     nb.insp = it.t;
     S.bags.push(nb);
