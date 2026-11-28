@@ -29,17 +29,9 @@ Todo corre en el navegador: la nube, los sensores y los datos son **simulados**.
 
 ## Hardware
 
-En [`firmware/`](firmware/) hay sketches de referencia para el **nodo sensor** y el **gateway** (ESP32 con radio LoRa, 915 MHz). **No se probaron en una placa:** son el diseño del hardware, escrito durante el hackathon. El modelo concreto del sensor de CO2 (NDIR de rango alto, tiene que medir bastante por encima de 12.000 ppm) queda a confirmar contra la hoja de datos.
+En [`firmware/`](firmware/) hay sketches de referencia para el **nodo sensor** y el **gateway** (ESP32 con radio LoRa, 915 MHz). **No se probaron en una placa:** son el diseño del hardware. El modelo concreto del sensor de CO2 (NDIR de rango alto, tiene que medir bastante por encima de 12.000 ppm) queda a confirmar contra la hoja de datos.
 
 Detalle del flujo, el formato del paquete y las reglas de alerta: [`docs/arquitectura.md`](docs/arquitectura.md).
-
-## Guion de la demo (2 a 3 min)
-
-1. **Tablero:** 8 bolsas, toneladas y valor del stock. B-03 ya tiene alerta por deterioro.
-2. **Rotura:** en el panel de demo, elegir B-01 y "Romper la bolsa". El CO2 cae en el gráfico, la bolsa pasa a urgente y sale el aviso de WhatsApp simulado.
-3. **Tormenta:** "Tormenta: se cae el gateway". Los sensores guardan las lecturas y las bolsas se quedan sin datos en la nube. Quitar la señal al celular, escanear el QR de B-07, descargar por Bluetooth y cargar una inspección. Devolver la señal: todo se sube solo. Reconectar el gateway: los sensores mandan lo que faltaba, sin duplicados.
-4. **Stock:** retirar 60 t de una bolsa; bajan las toneladas y el valor del stock.
-5. **Cierre:** hardware (nodo LoRa + gateway) y próximos pasos.
 
 Tip: para el paso 3 conviene bajar la velocidad a "1 hora por segundo" o pausar.
 
