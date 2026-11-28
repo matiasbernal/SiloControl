@@ -28,8 +28,11 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      # La demo de Pages es estática: sin API (la API vive en Vercel).
+      - run: rm -rf app/api
       - run: npm run build
         env:
+          STATIC_EXPORT: "1"
           PAGES_BASE_PATH: /SiloControl
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
