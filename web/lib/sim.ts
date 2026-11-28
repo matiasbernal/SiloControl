@@ -514,7 +514,7 @@ export function tick(S: SimState) {
       "lora",
       `${S.step.lora} lecturas: sensor → LoRa → gateway → nube. Ejemplo: ${JSON.stringify({
         sensor: smp.node,
-        t: smp.t,
+        t: smp.t / 1000, // epoch en segundos, como lo manda el nodo
         co2: smp.co2,
         temp: smp.temp,
         hr: smp.hr,
