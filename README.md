@@ -67,6 +67,18 @@ La clave técnica: cuando una bolsa se rompe entra aire y **el CO2 cae**; cuando
 - **Real (base de datos en Vercel + Neon Postgres):** las bolsas, el stock en toneladas, las inspecciones, los retiros, las altas y los precios. Cada carga se guarda primero en el celular y se sube a la API cuando hay conexión; el id lo genera el celular, así que un reintento nunca duplica.
 - **Simulado en el navegador:** las lecturas de los sensores (CO2, temperatura, humedad), la red LoRa, el gateway, la descarga por Bluetooth y el aviso de WhatsApp. No hay login (un solo productor).
 
+## Cómo está hecho
+
+| Parte | Tecnología |
+|---|---|
+| App del productor y tablero | Next.js 16 + React 19 + TypeScript + Tailwind; web móvil offline-first (cola en el celular) |
+| API | Route handlers de Next.js en Vercel |
+| Base de datos | Postgres en Neon (plan free, desde el Marketplace de Vercel) |
+| Mapa y gráfico | SVG propio, sin librerías |
+| Hardware (diseño) | ESP32 + LoRa 915 MHz, Bluetooth (BLE) de respaldo; sketches sin probar en placa |
+
+Todo corre en planes gratuitos: el costo de infraestructura del MVP es cero.
+
 ## Hardware
 
 En [`firmware/`](firmware/) hay sketches de referencia para el **nodo sensor** y el **gateway** (ESP32 con radio LoRa, 915 MHz). **No se probaron en una placa:** son el diseño del hardware. El modelo concreto del sensor de CO2 (NDIR de rango alto, tiene que medir bastante por encima de 12.000 ppm) queda a confirmar contra la hoja de datos.
