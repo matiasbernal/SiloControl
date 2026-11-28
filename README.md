@@ -14,7 +14,7 @@ En Argentina se guarda una parte enorme de la cosecha en silobolsas en el campo.
 
 Los servicios de monitoreo que existen hoy, como el de Prosegur, piden contratar un mínimo de 30 lanzas (los sensores que se clavan en la bolsa) y cobran unos 7 USD de suscripción por lanza. En la práctica hacen falta al menos 10 silobolsas para poder contratarlos. El productor chico queda afuera: hoy no tiene forma de saber qué pasa con su cereal dentro de la bolsa hasta que va a mirarla.
 
-SiloControl se contrata **por bolsa, sin mínimo**: sirve igual con una sola silobolsa. Usa hardware de bajo costo (ESP32 con LoRa), un solo gateway para todo el campo y el celular que el productor ya tiene.
+El costo del hardware por lanza es parecido al de los servicios actuales. La diferencia de SiloControl es el modelo: **un abono mensual por el servicio, sin mínimo de bolsas ni de lanzas**, que sirve igual con una sola silobolsa. Un solo gateway cubre todo el campo y la app corre en el celular que el productor ya tiene.
 
 ## La solución
 
