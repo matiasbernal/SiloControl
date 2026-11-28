@@ -186,3 +186,7 @@ tbody tr.click { cursor: pointer; }
 
 /* En celular, la tabla de inventario muestra solo lo esencial (el resto está en la ficha de cada bolsa). */
 @media (max-width: 760px) { .hide-m { display: none; } th, td { padding: 8px 3px; } td .chip { font-size: 12px; padding: 2px 7px; } }
+
+/* ---------- marca ---------- */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 48px; height: 48px; border-radius: 12px; background: #f6f4ee; flex: none; }

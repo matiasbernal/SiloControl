@@ -10,6 +10,8 @@ const basePath = process.env.PAGES_BASE_PATH || "";
 const nextConfig: NextConfig = {
   ...(isStatic ? { output: "export" as const } : {}),
   basePath,
+  // Para armar rutas de /public desde el cliente (en Pages viven bajo /SiloControl).
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: { unoptimized: true },
   turbopack: {
     rules: {

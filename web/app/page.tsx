@@ -93,7 +93,11 @@ export default function Home() {
     <>
       <header className="top">
         <div>
-          <h1>SiloControl</h1>
+          <div className="brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo-silocontrol-icon.png`} alt="" width={48} height={48} />
+            <h1>SiloControl</h1>
+          </div>
           <span className={`dbbadge ${mode === "db" ? "on" : ""}`}>
             {mode === "db"
               ? `Base de datos conectada${pending ? ` · ${pending} cargas por subir` : ""}`
