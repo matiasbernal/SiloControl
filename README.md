@@ -8,6 +8,14 @@
 
 En Argentina se guarda una parte enorme de la cosecha en silobolsas en el campo. Una bolsa rota o con el grano deteriorándose no se ve desde afuera hasta que es tarde: el productor se entera cuando pasa a revisarla, si pasa. Y muchas bolsas quedan en lotes sin señal de celular.
 
+## Para quién es
+
+**Para el pequeño productor, el que tiene menos de 8 o 10 silobolsas.**
+
+Los servicios de monitoreo que existen hoy, como el de Prosegur, piden contratar un mínimo de 30 lanzas (los sensores que se clavan en la bolsa) y cobran unos 7 USD de suscripción por lanza. En la práctica hacen falta al menos 10 silobolsas para poder contratarlos. El productor chico queda afuera: hoy no tiene forma de saber qué pasa con su cereal dentro de la bolsa hasta que va a mirarla.
+
+SiloControl se contrata **por bolsa, sin mínimo**: sirve igual con una sola silobolsa. Usa hardware de bajo costo (ESP32 con LoRa), un solo gateway para todo el campo y el celular que el productor ya tiene.
+
 ## La solución
 
 Tres sensores por bolsa miden **CO2, temperatura, humedad, batería y movimiento** una vez por hora.
@@ -32,8 +40,6 @@ Todo corre en el navegador: la nube, los sensores y los datos son **simulados**.
 En [`firmware/`](firmware/) hay sketches de referencia para el **nodo sensor** y el **gateway** (ESP32 con radio LoRa, 915 MHz). **No se probaron en una placa:** son el diseño del hardware. El modelo concreto del sensor de CO2 (NDIR de rango alto, tiene que medir bastante por encima de 12.000 ppm) queda a confirmar contra la hoja de datos.
 
 Detalle del flujo, el formato del paquete y las reglas de alerta: [`docs/arquitectura.md`](docs/arquitectura.md).
-
-Tip: para el paso 3 conviene bajar la velocidad a "1 hora por segundo" o pausar.
 
 ## Correr en local
 
