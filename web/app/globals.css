@@ -166,3 +166,7 @@ tbody tr.click { cursor: pointer; }
 .toasts div.bad { background: var(--bad); }
 @keyframes tin { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ---------- estado de la base ---------- */
+.dbbadge { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 20px; background: #ffffff22; color: #fff; }
+.dbbadge.on { background: var(--ok); }

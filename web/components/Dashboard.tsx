@@ -5,9 +5,14 @@ import { GRAINS, LBL, type SimState, pend, status } from "@/lib/sim";
 import Co2Chart from "./Co2Chart";
 import FieldMap from "./FieldMap";
 
-type Props = { S: SimState; act: () => void; onPick: (id: string) => void };
+type Props = {
+  S: SimState;
+  act: () => void;
+  onPick: (id: string) => void;
+  onPrices?: (p: SimState["price"]) => void;
+};
 
-export default function Dashboard({ S, act, onPick }: Props) {
+export default function Dashboard({ S, act, onPick, onPrices }: Props) {
   const tot = { Soja: 0, Maíz: 0, Trigo: 0 };
   let val = 0,
     bad = 0,
@@ -112,6 +117,7 @@ export default function Dashboard({ S, act, onPick }: Props) {
                 value={S.price[g]}
                 onChange={(e) => {
                   S.price[g] = +e.target.value || 0;
+                  onPrices?.({ ...S.price });
                   act();
                 }}
               />

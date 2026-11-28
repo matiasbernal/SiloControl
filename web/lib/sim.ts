@@ -3,10 +3,12 @@
 // TypeScript puro: no depende de React ni del DOM.
 
 import { DAY, H, ago, fmt, nf, pad } from "./format";
+import { type BagRecord, type Grain, type LinkType, DEFAULT_BAGS, DEFAULT_PRICES, T0, slotFor } from "./seed";
 
-export type Grain = "Soja" | "Maíz" | "Trigo";
+export { DEFAULT_PRICES, T0 };
+export type { BagRecord, Grain, LinkType };
+
 export type Level = "ok" | "stale" | "warn" | "bad";
-export type LinkType = "lora" | "ble";
 export type Via = "lora" | "ble" | "phone";
 export type LogSrc = Via | "nube" | "dup";
 export type Screen = "home" | "scan" | "ficha" | "insp" | "retiro" | "alta";
@@ -27,10 +29,7 @@ export const INSP_ESTADOS = [
   "Agua acumulada",
   "Parche realizado",
 ];
-export const DEFAULT_PRICES: Record<Grain, number> = { Soja: 300, Maíz: 180, Trigo: 200 };
 
-/** Hora "actual" de la simulación: sábado 28/11/2026 08:00. */
-export const T0 = new Date(2026, 10, 28, 8, 0).getTime();
 
 export interface Reading {
   id: string; // sensor@hora, clave de deduplicación en la nube
@@ -58,6 +57,7 @@ export interface SensorNode {
 }
 
 export interface InspOp {
+  id: string; // generado en el celular: un reintento offline no duplica
   k: "insp";
   bag: string;
   t: number;
@@ -67,13 +67,16 @@ export interface InspOp {
   photo: string | null;
 }
 export interface RetiroOp {
+  id: string;
   k: "retiro";
   bag: string;
   t: number;
   tn: number;
 }
 export interface AltaOp {
+  id: string;
   k: "alta";
+  bagId?: string; // lo completa el motor al aplicarla
   t: number;
   grano: Grain;
   tn: number;
@@ -156,36 +159,20 @@ export interface SimState {
   bags: Bag[];
   toasts: Toast[];
   toastSeq: number;
+  /** Se llama con cada carga manual ya aplicada (para subirla a la base). */
+  onOp?: (op: ManualOp) => void;
 }
 
 const zero = (): Counters => ({ lora: 0, ble: 0, phone: 0, cloud: 0, dup: 0, buf: 0 });
 
-function mkBag(
-  id: string,
-  grano: Grain,
-  tn: number,
-  hum: number,
-  dias: number,
-  x: number,
-  y: number,
-  link: LinkType,
-  insp: number,
-): Bag {
+function mkBag(r: BagRecord): Bag {
   return {
-    id,
-    grano,
-    tn,
-    hum,
-    emb: T0 - dias * DAY,
-    x,
-    y,
-    link,
-    insp: T0 - insp * DAY,
+    ...r,
     photo: null,
     nodes: [1, 2, 3].map((i) => {
       const base = 3000 + Math.random() * 2000;
       return {
-        id: id + "-S" + i,
+        id: r.id + "-S" + i,
         base,
         co2: base,
         temp: 20,
@@ -201,7 +188,11 @@ function mkBag(
 }
 
 /** Crea el estado inicial: 8 bolsas, 96 h de historia ya simuladas. Llamar solo en el cliente. */
-export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed = 6): SimState {
+export function createSim(
+  price: Record<Grain, number> = DEFAULT_PRICES,
+  speed = 6,
+  records: BagRecord[] = DEFAULT_BAGS,
+): SimState {
   const S: SimState = {
     t: T0 - 96 * H,
     run: true,
@@ -228,19 +219,13 @@ export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed =
     toasts: [],
     toastSeq: 0,
   };
-  S.bags = [
-    mkBag("B-01", "Soja", 210, 12.8, 95, 140, 70, "lora", 6),
-    mkBag("B-02", "Soja", 195, 13.1, 92, 140, 118, "lora", 6),
-    mkBag("B-03", "Maíz", 240, 14.6, 60, 290, 86, "lora", 9),
-    mkBag("B-04", "Maíz", 230, 13.9, 58, 290, 134, "lora", 9),
-    mkBag("B-05", "Trigo", 180, 13.5, 150, 210, 210, "lora", 25),
-    mkBag("B-06", "Soja", 205, 12.9, 40, 500, 60, "lora", 4),
-    mkBag("B-07", "Maíz", 220, 14.0, 190, 500, 170, "lora", 12),
-    mkBag("B-08", "Trigo", 160, 13.2, 20, 500, 280, "lora", 3),
-  ];
-  const b3 = S.bags[2].nodes[1];
-  b3.mode = "deterioro";
-  b3.det = 4;
+  S.bags = records.map(mkBag);
+  // B-03 arranca con deterioro en el sensor 2 (escenario de la demo).
+  const b3 = S.bags.find((b) => b.id === "B-03");
+  if (b3) {
+    b3.nodes[1].mode = "deterioro";
+    b3.nodes[1].det = 4;
+  }
   for (let i = 0; i < 96; i++) {
     S.preSync = i < 24;
     hourStep(S, true);
@@ -252,7 +237,7 @@ export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed =
   log(
     S,
     "nube",
-    "Sistema iniciado. 8 bolsas, 24 sensores. Todas dentro de la red LoRa de la cooperativa. Bluetooth queda de respaldo si el gateway se cae.",
+    `Sistema iniciado. ${S.bags.length} bolsas, ${S.bags.length * 3} sensores. Todas dentro de la red LoRa de la cooperativa. Bluetooth queda de respaldo si el gateway se cae.`,
   );
   S.prev = { ...S.cnt };
   return S;
@@ -371,6 +356,7 @@ export function flushPhone(S: SimState) {
     } else {
       ops++;
       applyOp(S, it);
+      S.onOp?.(it);
     }
   }
   touched.forEach((id) => S.byNode[id].sort((a, b) => a.t - b.t));
@@ -409,10 +395,10 @@ function applyOp(S: SimState, it: ManualOp) {
   }
   if (it.k === "alta") {
     const n = S.bags.length + 1,
-      id = "B-" + pad(n);
-    const nb = mkBag(id, it.grano, it.tn, it.hum, 0, 180 + ((n * 37) % 100), 315 + ((n * 7) % 25), it.link, 0);
-    nb.emb = it.t;
-    nb.insp = it.t;
+      id = it.bagId || "B-" + pad(n);
+    it.bagId = id;
+    if (S.bags.some((x) => x.id === id)) return;
+    const nb = mkBag({ id, grano: it.grano, tn: it.tn, hum: it.hum, emb: it.t, insp: it.t, link: it.link, ...slotFor(n) });
     S.bags.push(nb);
     S.feed.unshift({ bag: id, lvl: "ok", msg: `Bolsa nueva dada de alta: ${it.grano}, ${it.tn} t, con 3 sensores`, t: it.t });
   }
@@ -536,7 +522,10 @@ export function commit(S: SimState) {
 
 /* ---------- operaciones del celular (offline-first) ---------- */
 
-export function queueOp(S: SimState, op: ManualOp) {
+export type NewOp = Omit<InspOp, "id"> | Omit<RetiroOp, "id"> | Omit<AltaOp, "id">;
+
+export function queueOp(S: SimState, newOp: NewOp) {
+  const op = { ...newOp, id: crypto.randomUUID() } as ManualOp;
   S.phone.push(op);
   const name = op.k === "insp" ? "inspección" : op.k === "retiro" ? "retiro" : "alta";
   log(S, "phone", `Carga manual guardada en el celular (${name})`);

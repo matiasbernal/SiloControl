@@ -4,7 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Dashboard from "@/components/Dashboard";
 import DemoPanel, { SimControls } from "@/components/DemoPanel";
 import PhoneApp from "@/components/PhoneApp";
+import { type RemoteState, enqueue, flushOutbox, loadRemote, outboxSize, resetRemote, savePrices } from "@/lib/api";
 import { type SimState, type Toast, commit, createSim, tick } from "@/lib/sim";
+
+/** Arma el motor con las bolsas de la base (o las de la demo si no hay base). */
+function boot(remote: RemoteState | null, speed = 6) {
+  const S = createSim(remote?.prices, speed, remote?.bags);
+  if (remote) {
+    S.retiros = remote.retiros.map((r) => ({ bag: r.bag, grano: r.grano, tn: r.tn, quedan: r.quedan ?? 0, t: r.t }));
+    S.onOp = enqueue;
+  }
+  return S;
+}
 
 type Tab = "app" | "tablero" | "demo";
 
@@ -14,6 +25,9 @@ export default function Home() {
   const [, setVersion] = useState(0);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [tab, setTab] = useState<Tab>("app");
+  // "db": conectada a la base en Vercel. "demo": sin API (por ejemplo, GitHub Pages).
+  const [mode, setMode] = useState<"db" | "demo" | null>(null);
+  const [pending, setPending] = useState(0);
 
   const act = useCallback(() => {
     const S = sim.current;
@@ -28,23 +42,43 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    sim.current = createSim();
-    act();
+    let alive = true;
+    loadRemote().then((remote) => {
+      if (!alive) return;
+      sim.current = boot(remote);
+      setMode(remote ? "db" : "demo");
+      act();
+    });
     const id = setInterval(() => {
       const S = sim.current;
       if (!S || !S.run) return;
       tick(S);
       act();
     }, 1000);
-    return () => clearInterval(id);
+    // La cola del celular se vacía sola cuando hay conexión.
+    const sync = () => flushOutbox().then(setPending);
+    const sid = setInterval(() => {
+      setPending(outboxSize());
+      void sync();
+    }, 4000);
+    window.addEventListener("online", sync);
+    return () => {
+      alive = false;
+      clearInterval(id);
+      clearInterval(sid);
+      window.removeEventListener("online", sync);
+    };
   }, [act]);
 
   const S = sim.current;
   if (!S) return <div style={{ padding: 24 }}>Cargando simulación…</div>;
 
-  const reset = () => {
+  const reset = async () => {
     const old = sim.current!;
-    sim.current = createSim(old.price, old.speed);
+    if (mode === "db") {
+      await resetRemote();
+      sim.current = boot(await loadRemote(), old.speed);
+    } else sim.current = createSim(old.price, old.speed);
     act();
   };
   const pick = (id: string) => {
@@ -58,6 +92,11 @@ export default function Home() {
       <header className="top">
         <div>
           <h1>SiloControl</h1>
+          <span className={`dbbadge ${mode === "db" ? "on" : ""}`}>
+            {mode === "db"
+              ? `Base de datos conectada${pending ? ` · ${pending} cargas por subir` : ""}`
+              : "Modo demo: sin base de datos"}
+          </span>
           <p>
             Monitoreo de silobolsas para el productor chico, sin mínimo: sensores en cada bolsa y una red LoRa compartida que pone la cooperativa. El
             productor ve el estado de cada bolsa, recibe alertas y lleva el stock en toneladas.
@@ -75,7 +114,7 @@ export default function Home() {
             App de campo del productor (celular)
           </p>
         </div>
-        <Dashboard S={S} act={act} onPick={pick} />
+        <Dashboard S={S} act={act} onPick={pick} onPrices={mode === "db" ? savePrices : undefined} />
       </div>
 
       <div className="foot">
