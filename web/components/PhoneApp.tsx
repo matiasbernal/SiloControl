@@ -32,6 +32,8 @@ export default function PhoneApp({ S, act }: Props) {
   // Al cambiar de pantalla o de bolsa, volver arriba.
   useEffect(() => {
     scr.current?.scrollTo({ top: 0 });
+    // En un celular real la app ocupa toda la página: se scrollea la ventana.
+    if (window.matchMedia("(max-width: 760px)").matches) window.scrollTo({ top: 0 });
   }, [S.screen, S.sel]);
 
   const go = (screen: Screen, sel?: string) => {
