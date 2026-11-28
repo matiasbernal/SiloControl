@@ -253,15 +253,16 @@ export function hourStep(S: SimState, pre: boolean) {
         k = 0.25;
       if (n.mode === "deterioro") {
         n.det += 1;
-        target = n.base + n.det * 320;
+        // Tope en ~30.000 ppm (rango de un NDIR de rango alto) para que la demo larga no se dispare.
+        target = n.base + Math.min(n.det, 85) * 320;
       }
       if (n.mode === "rotura") {
         target = 470;
         k = 0.6;
       }
       n.co2 = Math.max(420, n.co2 + (target - n.co2) * k + (Math.random() - 0.5) * 260);
-      n.temp += (amb * 0.35 + 19 * 0.65 + n.det * 0.07 - n.temp) * 0.3;
-      n.hr += ((n.mode === "rotura" ? 80 : 62 + n.det * 0.12) - n.hr) * 0.3 + (Math.random() - 0.5);
+      n.temp += (amb * 0.35 + 19 * 0.65 + Math.min(n.det, 85) * 0.07 - n.temp) * 0.3;
+      n.hr += ((n.mode === "rotura" ? 80 : 62 + Math.min(n.det, 85) * 0.12) - n.hr) * 0.3 + (Math.random() - 0.5);
       n.bat = Math.max(0, n.bat - 0.015);
       const r: Reading = {
         id: n.id + "@" + S.t,

@@ -32,20 +32,26 @@ export default function Dashboard({ S, act, onPick, onPrices }: Props) {
     <div className="dash">
       <div className="kpis">
         <div className="kpi">
-          <div className="v">{nf(tt)} t</div>
+          <div className="v">
+            {nf(tt)} <small>t</small>
+          </div>
           <div className="l">
             Soja {nf(tot.Soja)} · Maíz {nf(tot.Maíz)} · Trigo {nf(tot.Trigo)}
           </div>
         </div>
         <div className="kpi">
-          <div className="v">USD {nf(val / 1000)} mil</div>
+          <div className="v">
+            <small>USD</small> {nf(val / 1000)} <small>mil</small>
+          </div>
           <div className="l">Valor estimado del stock</div>
         </div>
         <div className="kpi">
           <div className="v" style={{ color: bad ? "var(--bad)" : "inherit" }}>
-            {bad} urgentes
+            {bad} <small>{bad === 1 ? "urgente" : "urgentes"}</small>
           </div>
-          <div className="l">{warn} bolsas en atención</div>
+          <div className="l">
+            {warn} {warn === 1 ? "bolsa" : "bolsas"} en atención
+          </div>
         </div>
         <div className="kpi">
           <div className="v">{nf(buf + S.phone.length)}</div>

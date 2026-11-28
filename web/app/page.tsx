@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Dashboard from "@/components/Dashboard";
 import DemoPanel, { SimControls } from "@/components/DemoPanel";
+import MobilePreview from "@/components/MobilePreview";
 import PhoneApp from "@/components/PhoneApp";
 import { type RemoteState, enqueue, flushOutbox, loadRemote, outboxSize, resetRemote, savePrices } from "@/lib/api";
 import { type SimState, type Toast, commit, createSim, tick } from "@/lib/sim";
@@ -28,6 +29,7 @@ export default function Home() {
   // "db": conectada a la base en Vercel. "demo": sin API (por ejemplo, GitHub Pages).
   const [mode, setMode] = useState<"db" | "demo" | null>(null);
   const [pending, setPending] = useState(0);
+  const [preview, setPreview] = useState(false);
 
   const act = useCallback(() => {
     const S = sim.current;
@@ -102,8 +104,14 @@ export default function Home() {
             productor ve el estado de cada bolsa, recibe alertas y lleva el stock en toneladas.
           </p>
         </div>
-        <SimControls S={S} act={act} onReset={reset} />
+        <div className="toprt">
+          <SimControls S={S} act={act} onReset={reset} />
+          <button className="mbtn" onClick={() => setPreview(true)}>
+            📱 Ver versión celular
+          </button>
+        </div>
       </header>
+      {preview && <MobilePreview onClose={() => setPreview(false)} />}
 
       <div className="main" data-tab={tab}>
         <div className="phonewrap">
