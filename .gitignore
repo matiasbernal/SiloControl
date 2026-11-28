@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.log
+docs/plan.md

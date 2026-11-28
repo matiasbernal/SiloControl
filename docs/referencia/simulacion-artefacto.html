@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><!-- frame-runtime --><script>window.__FRAME_PREAMBLE={"v":1,"capabilities":{"artifact":"artifact.qX3cvjCP.js","assets":"assets.DblGe3uy.js","call":"call.CVoYmyGP.js","comments":"comments.JKEzJr0r.js","db":"db.DM2o29RC.js","desktop":"desktop.CXuIZ5Ts.js","dictation":"dictation.CVPpurMy.js","downloads":"downloads.D-I3pnXD.js","embed":"embed.vMwZNoAB.js","endpoints":"endpoints.BklHYiLS.js","files":"files.C9J360vx.js","mcp":"mcp.BUJKV3_8.js","network":"network.B5UA9Su4.js","paste":"paste.40xLJMHt.js","permissions":"permissions.D-Yk9Ucs.js","reads":"reads.B0yO7GRe.js","room":"room.DIwoe5_k.js","sample":"sample.D65_io2g.js","self":"artifact.qX3cvjCP.js","tts":"tts.qQVZyRWb.js","user":"user.BcLAVLEd.js"},"transforms":"_transforms.R35v8CiB.js","comments":"_comments.DDjwUq_M.js","translate":"_translate.C4pk4W1g.js"}                                                                                                                                                                        </script><script>(function(){"use strict";function or(t){return t==="cookie"||t==="query"?t:void 0}function ar(t){return typeof t=="number"&&Number.isSafeInteger(t)&&t>0?t:void 0}var Fn=3e5;function ir(t,e){try{const r=t("navigation")[0],o=[r.responseStart,r.redirectEnd-r.redirectStart,r.domContentLoadedEventStart,e(),r.connectEnd-r.domainLookupStart,r.responseStart-r.requestStart];r.requestStart>0||(o.length=4);for(let a=0;a<o.length;a++)if(o[a]>=0&&o[a]<=3e5)o[a]=o[a]|0;else{if(a<4)return;o.length=4}return o}catch{return}}var sr=["light","dark","system"];function lr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_init;return e!==null&&typeof e=="object"}function cr(t){return t!==null&&typeof t=="object"&&t.__frame_size_poke===!0}function ur(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_host_visible;return e!==null&&typeof e=="object"&&typeof e.visible=="boolean"}function fr(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_theme;if(e===null||typeof e!="object")return!1;const r=e.theme;return typeof r=="string"&&sr.includes(r)}var dr=["ok","empty","snapshot_error","snapshot_timeout","unclonable","oversize","unavailable","restore_error","withheld"],pr=["TypeError","RangeError","ReferenceError","SyntaxError","DataCloneError","QuotaExceededError","AbortError","TimeoutError","SecurityError","Error","other"];function hr(t){return typeof t=="string"&&pr.includes(t)?t:"other"}var mr=Object.freeze({until:null,now:!1}),vr="__claude_hot",yr="__claude_hot_in",_r=/^__claude_hot(?:_in)?(?::|$)/,tt=/^[0-9a-z]{1,32}$/,rt=t=>t===void 0?vr:"__claude_hot:"+t,Le=t=>t===void 0?yr:"__claude_hot_in:"+t;function gr(t,e){const r=[];for(let o=0;o<t.length;o++){const a=t.key(o);a!==null&&a!==e&&_r.test(a)&&r.push(a)}for(const o of r)t.removeItem(o)}function wr(t){try{const e=JSON.parse(t)?.tab;return typeof e=="string"&&tt.test(e)?e:void 0}catch{return}}function br(t){let e=null;try{e=Y(JSON.parse(t)?.hot)}catch{return null}return e===null||typeof e.k!="string"||!tt.test(e.k)?null:ye(e.g)?{k:e.k,g:e.g}:{k:e.k}}var In=262144,Er=5e3,St=/^[a-z0-9._:-]{1,64}$/,Sr=["none","hot-restart","hard-reload"],kr=["asset","doc","added","removed"],Rr=1500,Tr=/^[0-9a-f]{64}$/;function Y(t){return t!==null&&typeof t=="object"?t:null}function ye(t){return typeof t=="number"&&Number.isInteger(t)&&t>=0&&t<2**31}function kt(t){return t===void 0||typeof t=="number"&&Number.isFinite(t)}function Ar(t){return t===void 0||typeof t=="string"&&St.test(t)}function Rt(t){const e=Y(t);return e!==null&&(e.until===null||typeof e.until=="number"&&Number.isFinite(e.until))&&typeof e.now=="boolean"}function nt(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&kt(e.seq)&&typeof e.handoff=="string"&&dr.includes(e.handoff)&&Ar(e.note)}function Tt(t){const e=Y(t);return e!==null&&ye(e.gen)&&(e.phase==="final"||e.phase==="pending")&&(e.from===null||nt(e.from))}function Or(t){const e=Y(t);return e!==null&&e.kv===1&&ye(e.gen)&&nt(e.from)&&Object.hasOwn(e,"data")}function Lr(t){const e=Y(t);return e!==null&&e.__frame_hot_snapshot===!0&&ye(e.gen)&&typeof e.timeoutMs=="number"&&e.timeoutMs>=0&&e.timeoutMs<=6e4&&(e.handoff===void 0||typeof e.handoff=="boolean")&&(e.deadline===void 0||Rt(e.deadline))&&kt(e.seq)&&(e.note===void 0||typeof e.note=="string")&&(e.key===void 0||typeof e.key=="string")}function Mr(t){const e=Y(t);return e!==null&&e.__frame_hot_start===!0&&ye(e.gen)&&nt(e.from)}function Pr(t){return typeof t=="string"&&t.length>=1&&t.length<=128}function At(t){return Y(t)!==null&&!Array.isArray(t)}function Nr(t){const e=Y(t);return e!==null&&e.__frame_cap_grant===!0&&typeof e.cap=="string"&&Pr(e.ver)&&(e.grant===void 0||At(e.grant))&&(e.budgets===void 0||At(e.budgets)&&Object.values(e.budgets).every(Number.isFinite))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Cr(t){const e=Y(t);return e!==null&&e.__frame_cap_rewired===!0&&(e.caps===void 0||Array.isArray(e.caps)&&e.caps.every(r=>typeof r=="string"))&&(e.brokerGen===void 0||ye(e.brokerGen))}function Ke(t){const e=Y(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&Number.isFinite(e.seq)}function Ot(t){if(t==null||typeof t=="string")return!0;const e=Y(t);return e!==null&&typeof e.doc=="string"&&typeof e.profile=="string"}function Fr(t){const e=Y(t);return e!==null&&typeof e.path=="string"&&kr.includes(e.kind)&&Ot(e.from)&&Ot(e.to)}function Ir(t){return t===null?null:Object.freeze(t.filter(Fr))}function Hr(t){const e=Y(t);return e!==null&&e.__frame_hot_update===!0&&Number.isFinite(e.id)&&Ke(e.from)&&Ke(e.to)&&(e.changed===null||Array.isArray(e.changed))&&Sr.includes(e.required)&&Rt(e.deadline)&&typeof e.verdictTimeoutMs=="number"&&e.verdictTimeoutMs>=0&&e.verdictTimeoutMs<=6e4&&(e.preflight===void 0||typeof e.preflight=="string"&&Tr.test(e.preflight))}function jr(t){const e=Y(t);return e!==null&&e.__frame_hot_readdress===!0&&Ke(e.from)&&Ke(e.to)}var _e=/^[\w.-]+\.js$/;function qr(t,e,r){return r?"inert":typeof e=="string"&&_e.test(e)?t?[e]:"inert":t?"inert":"framed"}var Lt=Object.freeze({[Symbol("claude.hot.restart")]:!0});function Mt(t,e){let r;try{r=t??sessionStorage}catch{return null}const o=rt(e?.k),a=Le(e?.k);let l=null;try{l=r.getItem(o)}catch{}try{r.removeItem(o)}catch{}try{gr(r,a)}catch{}let c=null;if(l!==null&&!(e!==null&&e.g===void 0))try{const d=JSON.parse(l);Or(d)&&(e===null||d.gen===e.g)&&(c=d)}catch{}if(c===null)try{r.removeItem(a)}catch{}return c}function Pt(){const t=/^\/_f\/([^/]{1,128})\//.exec(location.pathname);return t?t[1]:""}var Br=/^[^/\\?#]{1,128}$/,ot=t=>Br.test(t)&&t!=="."&&t!=="..";function Nt(t,e,r){const o=new URL(t),a="/_f/"+e+"/";if(!e||!o.pathname.startsWith(a)||!ot(r))return null;const l=o.search.slice(1).split("&").filter(c=>!/^__frame_t(?:=|$)/.test(c)).join("&");return o.origin+"/_f/"+r+"/"+o.pathname.slice(a.length)+(l?"?"+l:"")+o.hash}var ze="{}";function Me(t){if(!t)return null;const e={ver:t.ver,handoff:t.handoff};return t.seq!==void 0&&(e.seq=t.seq),t.note!==void 0&&(e.note=t.note),e}function Ct(t,e){return t!==null&&t.note===void 0&&e?.note!==void 0?{...t,note:e.note}:t}function Ft(t){const e=t?.k;return e!==null&&typeof e=="object"?e:void 0}function Dr(t,e,r,o=null){const a=setTimeout,l=clearTimeout,c=queueMicrotask,d=performance.now.bind(performance),N=new TextEncoder;let C=null,R=null;try{C=history,R=C.replaceState.bind(C)}catch{}const _=(...n)=>{try{console.warn(...n)}catch{}};let M=Pt(),A=null;try{A=sessionStorage}catch{}const w={storage:A,fetch:typeof fetch=="function"?fetch.bind(globalThis):null,entry:location.origin+location.pathname+location.search,ver:M,priors:[],key:o?.k};let I=o?.k;const H=typeof requestAnimationFrame=="function"?requestAnimationFrame:n=>a(()=>n(d()),16);let m=e?.data??{},Z=Me(e?.from),K=e?.gen??0,J=e!==null,B=!1,D=!1,W=null,ae=!1;const pe=new AbortController;let he=null,F=null,b=null,j=!1,z=()=>{};const $=new Promise(n=>{z=n});let ee=!1,be=!1,me=!1,s,h=null,g=null,T=!1,U=!1,q=!1,x=!1;const ie=n=>{for(const u of[rt(n),Le(n)])try{A?.removeItem(u)}catch{}},G=(n,u)=>{try{u!==null&&r.post(n,u)}catch{}},Ye=()=>q||=T&&(F===null||U),oe=()=>{const n={__frame_hot:!0,ready:F!==null,accept:b!==null,demand:!0};x=!q,x&&(n.booting=!0),ee&&(n.readData=!0),me&&(n.threw=!0),h?.assess&&(n.preflight=!0),G(n,W)};let Ie=!1,He=!1,ve=!1,se=0,je=!1;const qe=()=>{Ie||!ae||ve||(Ie=!0,G({__frame_reveal_hold:!0},"*"))},Be=()=>new Promise(n=>{let u,f=0;const y=O=>{if(u===void 0)u=O;else if(O!==u||++f>=8){n();return}try{H(y)}catch{n()}};try{H(y)}catch{n()}}),Ee=()=>{ve||(se=d()),ve=!0,G({__frame_reveal_ready:!0},"*")},Se=n=>{He||(He=!0,n.then(u=>{if(u===!1)return;let f=null;try{f=h?.settle?.()??null}catch{}return(f===null?Be():new Promise(y=>{a(y,50),Promise.resolve(f).then(y,y)}).then(Be)).then(Ee)}))},Je=()=>{if(je||!ve)return;je=!0;const n=()=>{try{h?.afterReveal?.()}catch{}};n(),Be().then(()=>{n(),Ee()})},ke=(n=!1)=>{if(j||F===null||!J||!D)return;j=!0;const u=F,f=m;c(()=>{let y;try{y=u(f)}catch(L){throw z(!1),L}let O=!1;try{O=typeof y?.then=="function"}catch{}if(!O){z(!0);return}Promise.resolve(y).then(()=>z(!0),L=>{z(!1),c(()=>{throw L})})}),Se(n?$:r.dcl.then(()=>$))},Re=n=>typeof n=="string"&&St.test(n)?n:void 0,le=n=>{const u={__frame_hot_restart:!0},f=Re(n?.note);f!==void 0&&(u.note=f),n?.required==="hard-reload"&&(u.required="hard-reload"),G(u,W)},De=Object.freeze({get data(){return D||(be=!0),!J&&!ee&&(ee=!0,D&&oe()),m},get from(){return Z},get gen(){return K},signal:pe.signal,snapshot(n){typeof n=="function"&&(he=n)},ready(n){typeof n!="function"||F!==null||(F=n,qe(),oe(),B&&G({__frame_hot_ready:!0,gen:K},W),ke())},accept(n){typeof n=="function"&&(b=n,oe())},restart(n){const u={note:n?.note,required:n?.required};if(D){le(u);return}const f=s;s={note:Re(f?.note)??u.note,required:f?.required==="hard-reload"||u.required==="hard-reload"?"hard-reload":void 0}}}),Ue=()=>{if(g===null||h===null||p>=0&&!re)return;const[n,u]=g;g=null;try{h.afterStart(n,u,ve?d()-se:void 0)}catch{}},Xe=(n,u,f)=>{n.then(y=>{y!==!1&&(g=[u,f],Ue())})},xe=n=>{e!==null&&be&&(ee=!0),m={},Z=null,K=0;try{A?.removeItem(Le(o?.k))}catch{}e!==null&&!n&&Se(r.dcl.then(()=>F!==null?$:void 0))},i=()=>{Se(r.dcl.then(()=>F!==null?$:void 0)),Xe(r.dcl,Ft(e),!1)};try{addEventListener("error",()=>{me||F!==null||(me=!0,oe())})}catch{}const v=()=>{a(()=>{!q&&Ye()&&x&&oe()},0)};try{T=document.readyState==="complete",T||addEventListener("load",()=>{T=!0,v()},{once:!0})}catch{T=!0}Ye(),$.then(()=>{U=!0,v()});let p=-1,E,te,V=!0,re=!1,_t,Qe=null;const gt=n=>{const u=Qe===null;Qe=V&&n[0]!=="withheld"?n:["withheld",n[1],ze];let f=n[0];if(V&&f!=="withheld"){const O={ver:M,handoff:f};E!==void 0&&(O.seq=E),te!==void 0&&(O.note=te);try{if(A===null)throw new Error("no storage");A.setItem(rt(I),'{"kv":1,"gen":'+p+',"from":'+JSON.stringify(O)+(_t!==void 0?',"k":'+JSON.stringify(_t):"")+',"data":'+(f==="ok"?n[2]:ze)+"}")}catch{f="unavailable"}}else{f="withheld",ie(I);try{h?.release?.()}catch{}}const y={__frame_hot_snapshotted:!0,gen:p,handoff:f,bytes:n[1]};n[3]!==void 0&&(y.errName=n[3]),G(y,W),u&&(f==="snapshot_error"||f==="unclonable"||f==="oversize")&&_("claude.hot: snapshot",f,n[3])},Te=n=>{try{return hr(n?.name)}catch{return"other"}},Ae=(n,u,f=0)=>gt(u===void 0?[n,f,ze]:[n,f,ze,Te(u)]),Rn=n=>{if(n.gen<=p)return;const u=p>=0;if(p=n.gen,E=n.seq,te=Re(n.note),typeof n.key=="string"&&tt.test(n.key)&&n.key!==I&&(ie(I),I=n.key),V&&=n.handoff!==!1,u){Qe!==null?gt(Qe):re&&G({__frame_hot_held:!0,gen:p},W);return}pe.abort();const f=Object.freeze({handoff:V,timeoutMs:n.timeoutMs,deadline:n.deadline??mr}),y=he,O=()=>{if(V)try{_t=h?.capture()}catch{}if(y===null){Ae("empty");return}let S=!1;const X=a(()=>{S||(S=!0,Ae("snapshot_timeout"))},Math.max(0,f.timeoutMs));Promise.resolve().then(()=>y(f)).then(Oe=>{if(S)return;S=!0,l(X);let ce;try{ce=JSON.stringify(Oe)}catch(wt){Ae("unclonable",wt);return}if(typeof ce!="string"){Ae("unclonable");return}let ue=ce.length;try{ue=N.encode(ce).length}catch{}if(ue>262144){Ae("oversize",void 0,ue);return}gt(["ok",ue,ce])},Oe=>{S||(S=!0,l(X),Ae("snapshot_error",Oe))})};let L=null;try{L=h?.holdForIme()??null}catch{}if(L===null)O();else{re=!0,G({__frame_hot_held:!0,gen:p},W);const S=()=>{re=!1,O()};L.then(S,S)}},Tn=n=>{if(!B||J||F===null||n.gen!==K)return;let u=null;try{u=Mt(A,o&&{k:o.k,g:n.gen})}catch{}if(u!==null&&u.gen!==n.gen){u=null;try{A?.removeItem(Le(o?.k))}catch{}}m=u?.data??{},Z=Ct(Me(u?.from??n.from),Me(n.from)),u!==null&&(K=u.gen),J=!0,B=!1,Xe($,Ft(u),!0),ke(!0)},er=n=>{const u=M,f=w.entry;let y="",O,L=null;try{if(y=location.href,O=C.state,L=Nt(y,u,n),L!==null)if(R(O,"",L),location.pathname.startsWith("/_f/"+n+"/"))L=location.href;else return{failed:"navigate event canceled"}}catch(S){return{failed:Te(S)}}M=w.ver=n,w.priors.push(u)>8&&w.priors.splice(1,1);try{w.entry=Nt(f,u,n)??f}catch{}return[L,u,f,y,O]},An=({from:n,to:u})=>{let f,y;if(!ot(u.ver))f="adopt_failed",y="not a version path segment";else if(u.ver===M)f="adopted";else if(!M||n.ver!==M)f="stale";else{const L=er(u.ver);"failed"in L?(f="adopt_failed",y=L.failed):f=L[0]===null?"adopt_skipped":"adopted"}y!==void 0&&_(`claude.hot: could not move this page's URL to its new version folder /_f/${u.ver}/ (${y})`);const O={__frame_hot_readdressed:!0,to:u.ver,at:M,outcome:f};G(O,W)};let Ze=0;const On=n=>{const u=b;if(u===null||n.id<=Ze)return;Ze=n.id;const f=h?.assess;if(n.preflight===void 0||f===void 0){tr(n,u);return}let y=!1;const O=X=>{y||(y=!0,l(S),n.id===Ze&&tr(n,u,X))},L=()=>O(f.timeout(n)),S=a(L,Rr+100);f.run(n,window).then(O,L)},tr=(n,u,f)=>{let y,O=!1,L=!1,S,X,Oe=null;const ce=P=>{if(L)return!1;if(S!==void 0&&S!==P)return _(`claude.hot: u.${P}() ignored - u.${S}() was called first`),!1;const fe=S===void 0;return S=P,fe},ue=P=>{S="restart",_(`claude.hot: ${P} - restarting`)},wt=()=>{if(!ce("adopt")||n.id!==Ze)return;const P=n.to.ver;if(et.required!=="none"){ue(`u.adopt() needs required 'none', it is '${et.required}'`);return}if(!ot(P)){ue("u.adopt() cannot address this version");return}if(!M||P===M)return;const fe=er(P);if("failed"in fe){X="adopt_failed",ue(`adopt_failed ${fe.failed}; URL not changed`);return}const[ne,Et,Pn,nr,Nn]=fe;ne===null?(X="adopt_skipped",_(`claude.hot: adopt_skipped - page already left /_f/${Et}/; URL not changed, update still applied`)):X="adopted",Oe=()=>{if(M===P){if(ne!==null)try{if(location.href!==ne)_("claude.hot: adopt_revert_skipped - update not applied; URL left where the page navigated");else{if(R(Nn,"",nr),location.href!==nr){_("claude.hot: adopt_revert_failed navigate event canceled - URL still at the new version");return}X="adopt_reverted",_("claude.hot: adopt_reverted - adopt() was called but the handler threw; URL restored")}}catch(Cn){_(`claude.hot: adopt_revert_failed ${Te(Cn)} - URL still at the new version`);return}M=w.ver=Et,w.entry=Pn,w.priors[w.priors.length-1]===Et&&w.priors.pop(),ne===null&&(X=void 0)}}},et=Object.freeze({from:{ver:n.from.ver,seq:n.from.seq},to:{ver:n.to.ver,seq:n.to.seq},changed:Ir(n.changed),required:n.required,deadline:n.deadline,adopt:wt,defer(){return ce("defer")&&et.deadline.now&&ue("u.defer() past the deadline"),Lt},restart(P){return ce("restart"),S==="restart"&&!L&&(y??=Re(P?.note),O||=P?.required==="hard-reload"),Lt},...f?.update}),Ln=(P,fe)=>{L=!0,P==="threw"?(Oe?.(),y??=Te(fe).toLowerCase()):S===void 0&&_(P==="timeout"?"claude.hot: accept handler did not answer in time - restarting":"claude.hot: accept handler settled without defer/restart/adopt - restarting");const ne={__frame_hot_verdict:!0,id:n.id};ne.verdict=P==="threw"||S===void 0||S==="restart"?"restart":S==="adopt"?"applied":"deferred",ne.verdict==="restart"&&(O&&(ne.required="hard-reload"),y!==void 0&&(ne.note=y)),X!==void 0&&(ne.verdict==="applied"||X!=="adopted")&&(ne.adopt=X),G(Object.assign(ne,f?.verdict),W)};let rr=!1;const bt=(P,fe)=>rr?!1:(rr=!0,l(Mn),Ln(P,fe),!0),Mn=a(()=>bt("timeout"),n.verdictTimeoutMs);Promise.resolve().then(()=>u(et)).then(()=>bt("settled"),P=>{!bt("threw",P)&&S==="adopt"&&le({note:Te(P).toLowerCase()}),_("claude.hot: accept",Te(P))})};try{t.hot===void 0&&Object.defineProperty(t,"hot",{value:De,writable:!1,configurable:!1,enumerable:!1})}catch{}return{hot:De,boot:w,afterConnect(){ae=!0,(e!==null||F!==null)&&qe()},onInit(n,u){W=u,D=!0;const f=Tt(n)?n:null;f?.phase==="final"&&e!==null&&e.gen===f.gen?(J=!0,Z=Ct(Z,Me(f.from)),i()):(B=f?.phase==="pending",xe(B),J=!B,K=f?.gen??0,Z=Me(f?.from)),oe(),x&&a(()=>{q||(q=!0,oe())},Er),B&&F!==null&&G({__frame_hot_ready:!0,gen:K},u),s!==void 0&&(le(s),s=void 0),ke()},onNoInit(){D=!0,xe(!1),J=!0,ke()},onShell(n){return n?.__frame_revealed===!0?(Je(),!1):Lr(n)?(Rn(n),!0):Mr(n)?(Tn(n),!0):Hr(n)?(On(n),!0):jr(n)?(An(n),!0):!1},attachExtras(n){h=n,Ue(),n.assess&&oe()},inSlot:()=>Le(I)}}var Ur=256;function at(t,e,r){for(const o of t)r(o)&&t.delete(o);t.size>=Ur&&!t.has(e)&&t.delete(t.values().next().value),t.add(e)}function Pe(t,e,r,o){try{const a=t[e];if(typeof a!="function")return;t[e]=function(...l){if(o){let d;try{d=o(this)}catch{}if(d!==void 0)return d}const c=a.apply(this,l);try{r?.(this)}catch{}return c}}catch{}}var xr=()=>{},it;function Kr(){if(it)return it;const t={media:new Set,contexts:new Set,wakeLocks:new Set,gate:null,refuse:null,onStart:null,onStop:null};it=t;const e=c=>t.gate?.(c),r=c=>{t.onStop?.(c)},o=window.HTMLMediaElement?.prototype;o&&(Pe(o,"play",c=>{at(t.media,c,d=>d.paused),t.onStart?.(c)},e),Pe(o,"pause",r));const a=window.AudioContext,l=window.AudioNode?.prototype;a&&l&&(Pe(l,"connect",c=>{const d=c.context;d instanceof a&&(at(t.contexts,d,N=>N.state==="closed"),t.onStart?.(d))}),Pe(a.prototype,"resume",void 0,e),Pe(a.prototype,"suspend",r));try{const c=window.WakeLock?.prototype,d=c?.request;c&&typeof d=="function"&&(c.request=function(...N){if(t.refuse)return t.refuse();const C=d.apply(this,N);return Promise.resolve(C).then(R=>{at(t.wakeLocks,R,_=>_.released),t.onStart?.(R)},xr),C})}catch{}return t}function zr(t){let e=window;for(let r=0;e.parent&&e.parent!==e&&r<8;r++)if(e=e.parent,t(e))return!0;return!1}function Wr(){let t=null;const e=()=>t??parent,r=o=>t?o===t:zr(a=>a===o);return{post(o,a){if(t){e().postMessage(o,a);return}let l=parent;for(let c=0;c<8&&(l.postMessage(o,a),!(!l.parent||l.parent===l));c++)l=l.parent},on(o){const a=l=>{const c=l.source;r(c)&&o(l.data,l.origin,l.isTrusted,()=>{t??=c})};return addEventListener("message",a),()=>removeEventListener("message",a)},port:o=>({post(a,l){if(l?.activation){e().postMessage(a,{targetOrigin:o,includeUserActivation:!0,...l.transfer&&{transfer:l.transfer}});return}if(l?.transfer){e().postMessage(a,o,l.transfer);return}e().postMessage(a,o)},on(a,l){const c=d=>{r(d.source)&&d.origin===o&&a(d.data,d)};return addEventListener("message",c,l),()=>removeEventListener("message",c,l)}})}}function $r(){const t={post:()=>{},on:()=>()=>{}};return{...t,port:()=>t}}var Gr=500,Vr=2e4,Yr="data-token-reads",Jr="data-frame-refused-watch",Xr="data-frame-unsupported",Qr=/(?:^|\s)stylesheet(?:\s|$)/i;function Zr(t,e){let r="";if(t instanceof HTMLScriptElement?r=t.src:t instanceof HTMLLinkElement&&Qr.test(t.rel)&&(r=t.href),!r)return null;try{const o=new URL(r);return o.origin===location.origin&&o.pathname.startsWith(e)?o.origin+o.pathname:null}catch{return null}}function en(t,e,r){if(!t||e!=="query")return;const o="/_f/"+t+"/";document.documentElement.setAttribute(Jr,"");const a=location.href,l=fetch,c=setTimeout,d={method:"HEAD",cache:"no-store",credentials:"same-origin"},N=w=>w.ok||w.status===304;let C=!1,R=!1;const _=()=>removeEventListener("error",A,!0),M=async w=>{const I=await l(w,d);if(N(I))R=!0;else if(I.status===403){const H=await l(a,d);if(N(H)){const m=(await l(w,d)).status;m===403?(R=!0,document.documentElement.setAttribute(Xr,""),r()):m<500&&(R=!0)}else H.status>=400&&H.status<500&&(R=!0)}},A=w=>{if(R||C)return;if(document.documentElement.hasAttribute(Yr)){R=!0,_();return}const I=Zr(w.target,o);I&&(C=!0,c(()=>{M(I).catch(()=>{}).finally(()=>{C=!1,R&&_()})},Gr))};addEventListener("error",A,!0),addEventListener("load",_,{once:!0}),c(_,Vr)}var It="__frame_scroll",Ht="__frame_scroll_framed",tn=150,rn=310,nn=160,on=3e4,jt="p,h1,h2,h3,h4,h5,h6,li,pre,blockquote,tr,dt,dd,figcaption,summary",qt=()=>innerWidth<=rn&&innerHeight<=nn,Bt=t=>{const e=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);let r="";for(;r.length<600&&e.nextNode();)r+=e.currentNode.nodeValue.slice(0,600-r.length);const o=r.replace(/\s+/g," ").trim().slice(0,120);let a=2166136261;for(let l=0;l<o.length;l++)a=Math.imul(a^o.charCodeAt(l),16777619);return o.length>11?a>>>0||1:0},Dt=t=>{for(let e=t;e&&e!==document.scrollingElement;e=e.parentElement){const r=getComputedStyle(e).position;if(r==="fixed"||r==="sticky"||e!==t&&e.scrollTop)return!1}return!0},an=()=>{const t=[],e=[];try{for(let r=0;r<16;r++){const o=document.elementFromPoint(innerWidth/(r%2?4:2),innerHeight*(r>>1)/8+1);let a=o?.closest(jt)??o;for(;a&&!a.matches(jt)&&![...a.childNodes].some(c=>c.nodeType===3&&c.nodeValue?.trim());)a=a.parentElement;const l=a&&!e.includes(a)?Bt(a):0;l&&!t.some(c=>c[0]===l&&c[2]===a.tagName)&&Dt(a)&&(e.push(a),t.push([l,Math.round(a.getBoundingClientRect().top),a.tagName]))}}catch{}return t.sort((r,o)=>+(r[1]<0)-+(o[1]<0)),t.length?t.slice(0,3):void 0},sn=t=>{try{for(const[e,r,o]of t.a??[]){const a=document.getElementsByTagName(o);let l;for(let d=0;d<a.length&&a.length<5e3;d++)Bt(a[d])===e&&(l=l===void 0||l?.contains(a[d])?a[d]:null);const c=l?.getBoundingClientRect();if(c?.height&&l.checkVisibility?.()!==!1&&Dt(l)&&isFinite(r))return Math.max(0,Math.round(scrollY+c.top-r))}}catch{}return t.y};function ln(){try{const t=location.ancestorOrigins;return t&&(origin==="null"||t[0]!==origin)?{frame:null}:{frame:frameElement??null,nested:t&&t[1]===origin}}catch{return{frame:null}}}function cn(t){const e=t===void 0?It:It+":"+t,{frame:r,nested:o}=ln(),a=r!==null,l=()=>{try{return r.inert===!0||(o??!!r?.ownerDocument.defaultView?.frameElement)}catch{return!0}};let c;const d=()=>{if(c===void 0)try{c=location.pathname.replace(/^\/_f\/[^/]{1,128}\//,"")}catch{c=null}return c};let N;try{N=/^\/_f\/[^/]+\/(.*?)(index\.html)?$/.exec(location.pathname)?.[1]||void 0}catch{}let C=0,R=!1,_=!1,M=!1,A={y:0},w=null;const I=b=>{try{if(!a){sessionStorage.setItem(e,JSON.stringify({...b,p:N}));return}const j=d();j!==null&&!l()&&sessionStorage.setItem(Ht,JSON.stringify({...b,p:j}))}catch{}},H=b=>{if(clearTimeout(C),w===null)return;const j=w;w=null,I({y:j,a:b&&j>0?an():void 0})},m=()=>{if(R){R=!1;return}_=!0,w=scrollY,clearTimeout(C),C=setTimeout(H,tn,!0)};try{addEventListener("scroll",m,{passive:!0}),addEventListener("pagehide",()=>H())}catch{}let Z=!1;const K=()=>{if(a&&l())return null;const b=a?Ht:e;let j;try{j=sessionStorage.getItem(b)}catch{return null}if(j===null)return null;let z;try{z=JSON.parse(j)}catch{z=null}const{y:$,a:ee,p:be}=z??{};if(!(typeof $=="number"&&Number.isFinite($)&&$>=0)){try{sessionStorage.removeItem(b)}catch{}return null}if(be!==(a?d():N))return Z=!0,null;const me=s=>Array.isArray(s)&&typeof s[0]=="number"&&Number.isFinite(s[1])&&typeof s[2]=="string";return{y:$,a:Array.isArray(ee)&&ee.length<4&&ee.every(me)?ee:void 0}};let J=!1,B=-1;const D=b=>{try{const j=scrollY,z=sn(b);scrollTo({top:z,left:0,behavior:"instant"}),A=qt()?b:{y:z,a:b.a},M=!0,clearTimeout(C),w=null,I(A),B=scrollY,B!==j&&(R=!0);const $=z!==b.y&&document.readyState!=="complete";(B!==z||$)&&!J&&(J=!0,addEventListener("load",()=>{try{scrollY===B&&D(K()??A)}catch{}},{once:!0}))}catch{}},W=()=>{try{return!!location.hash}catch{return!0}};let ae=!1;const pe=()=>{try{if(ae||!qt())return;ae=!0;const b=Date.now(),j=()=>{try{removeEventListener("resize",j)}catch{}Date.now()-b>on||_||W()||D(K()??A)};addEventListener("resize",j)}catch{}};let he=!1,F=!1;return{short:()=>J,restore(){if(he)return;if(he=!0,!a&&!innerHeight&&addEventListener("resize",()=>document.readyState==="complete"&&document.querySelector(":target")?.scrollIntoView({behavior:"instant"}),{once:!0}),K()===null&&(a||Z)){I({y:0});return}if(W())return;const b=K();b!==null&&(D(b),pe())},promoted(){if(F||(F=!0,W()))return;const b=K();b!==null?(D(b),pe()):M&&D(A)}}}function un(t,e,r,o){let a=null;try{a=window.trustedTypes?.createPolicy("frame-runtime",{createScriptURL:N=>N})??null}catch{}const l=window.Worker,c=l?.prototype,d=Object.freeze({Worker:l,workerOn:c?.addEventListener,workerPost:c?.postMessage,workerTerminate:c?.terminate,fetch:window.fetch.bind(window),preventDefault:Event.prototype.preventDefault,now:Date.now,policy:a,origins:e});r(t).then(N=>N?.bootTopLevel?N.bootTopLevel(d,o):o.settle()).catch(()=>o.settle())}var Hn="modulepreload",jn=function(t){return"/"+t},qn={},Bn=function(e){return e.pathname.endsWith(".css")},Dn=function(e,r,o){if(r in e)return e[r];const a=o();if(!a){e[r]=void 0;return}const l=a.then(()=>{e[r]=void 0},c=>{throw e[r]=void 0,c});return e[r]=l,l},fn=function(e,r,o){let a=Promise.resolve();function l(c){const d=new Event("vite:preloadError",{cancelable:!0});if(d.payload=c,window.dispatchEvent(d),!d.defaultPrevented)throw c}return a.then(c=>{for(const d of c||[])d.status==="rejected"&&l(d.reason);return e().catch(l)})},dn=window===top,Ut=Object.getOwnPropertyDescriptor(window,"claude"),We=qr(dn,window.__FRAME_PREAMBLE?.topLevel,Ut?.writable===!1),st=typeof We=="object"&&We[0],k=st?$r():Wr();(function(){const t=Object.defineProperty,e=globalThis,r=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let o=0;for(let a=0;a<r.length;a++){const l=r[a];try{t(e,l,{value:void 0,writable:!1,configurable:!1})}catch{try{delete e[l]}catch{}try{t(e,l,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof e[l]=="function"&&o++}if(o&&We==="framed")try{k.post({__frame_rtc_lockdown_failed:o},"*")}catch{}})();var xt=1e4,pn=35e3,hn=2e3,lt=2e3,ct=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]),mn="https://*.";function Kt(t){for(const e of ct)if(e.endsWith(":*"))try{const r=new URL(t);if(`${r.protocol}//${r.hostname}:*`===e)return!0}catch{}else if(e.startsWith(mn)){if(vn(e.slice(10),t))return!0}else if(t===e)return!0;return!1}function vn(t,e){if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(t))return!1;let r;try{r=new URL(e)}catch{return!1}if(r.protocol!=="https:"||r.port!==""||r.origin!==e)return!1;const o=r.hostname;if(!o.endsWith(`.${t}`))return!1;const a=o.slice(0,o.length-t.length-1);return/^[a-z0-9-]+$/.test(a)}var Ne=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),Ce=window.__FRAME_PREAMBLE?.transforms,ut=window.__FRAME_PREAMBLE?.comments,ft=window.__FRAME_PREAMBLE?.translate,$e=or(window.__FRAME_PREAMBLE?.cred),zt=(()=>{try{const[t]=performance.getEntriesByType("navigation"),e=t?.serverTiming?.find(r=>r.name==="frame-cred-exp");return e!==void 0&&/^\d{1,15}$/.test(e.description)?ar(Number(e.description)):void 0}catch{return}})();function Wt(t){return fn(()=>import("/_runtime/"+t),void 0)}var Ge=new Set,$t=setTimeout,yn=fetch,_n=AbortController,gn=800+800*Math.random(),wn=3e3,Ve=null,Gt=new Map;function bn(t,e){let r=Gt.get(t);return r||Gt.set(t,r=En(t,e)),r}function En(t,e){if(Ve?.has(t))return Promise.resolve("csp");if(navigator.onLine===!1)return Promise.resolve("offline");const r=new _n;let o=!1;return $t(()=>{o=!0,r.abort()},wn),yn("/_runtime/"+t,{signal:r.signal}).then(a=>(r.abort(),a.ok?/javascript/i.test(a.headers.get("content-type")??"")?e instanceof Error&&/:\d+:\d+\)?$/m.test(e.stack??"")?"eval":"served":"mime":"http"),()=>o?"timeout":Ve?.has(t)?"csp":"net")}function ge(t){if(!Ve){const e=Ve=new Set;try{document.addEventListener("securitypolicyviolation",r=>{const o=/\/_runtime\/([^/?#]+)/.exec(r.blockedURI);o&&r.disposition!=="report"&&e.add(o[1])})}catch{}}return Wt(t).catch(()=>new Promise(e=>$t(e,gn)).then(()=>Wt(t+"?r=1")).then(e=>(e!==void 0&&Ge.add(t),e)))}function Vt(t,e,r){return{contract:t.contract,changes:new Set(t.changes??[]),flags:new Set(t.flags??[]),capabilities:t.capabilities??{},capBudgets:t.capBudgets??{},brokerGen:t.brokerGen,transforms:new Map,shellOrigin:e,shell:r,mount:yt,pipe:()=>({wrap:(o,a)=>(...l)=>{try{return a(...l)}catch(c){return Promise.reject(c)}}})}}var we=null,Q=null;function Yt(t,e,r){try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(t,e,{value:r,writable:!1,configurable:!0,enumerable:!0})}catch{}}}var dt=!1;function Jt(t){if(t.hostBackground===!0)return 0;const e=t.hostBackgroundPaceMs;return typeof e=="number"&&e>0&&e<1/0?e:void 0}function Xt(t){const e=document.documentElement;t==="light"||t==="dark"?(e.dataset.theme=t,e.style.colorScheme=t,dt=!0):dt&&(delete e.dataset.theme,e.style.colorScheme="",dt=!1)}var de=new Map,Sn=(t,e)=>Array.isArray(t)&&t.includes(e),pt=null;function ht(){let t;const e={u:new Promise(r=>{t=r}),r:r=>{e.done=!0,t(r)},done:!1,nulled:!1};return e}function Fe(t,e){t.nulled=!0,t.ver=e,t.r(null)}function mt(t,e){for(const[r,o]of de)o.done||(e&&o.asked?e(r,o):Fe(o,t))}function Qt(){for(const t of de.values())if(t.asked&&!t.done)return!0;return!1}var kn=Object.freeze(Object.assign(Object.create(null),{call:Function.prototype.call,apply:Function.prototype.apply,bind:Function.prototype.bind})),vt=!1,yt=(t,e)=>{let r=de.get(t);if(r?.nulled&&vt)r=ht(),de.set(t,r);else if(!r||r.done){r?.nulled&&Q&&k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:t,phase:"install"}},Q);return}const o=typeof e=="function"?Object.setPrototypeOf(e,kn):Object.assign(Object.create(null),e);typeof o.then=="function"&&delete o.then,r.want=void 0,r.r(Object.freeze(o))};function Zt(){const t=Ut?.value??{};Yt(window,"claude",t);for(const e of Object.keys(Ne)){if(t[e]!==void 0){Yt(t,e,t[e]);continue}de.set(e,ht())}if(t.use===void 0){const e=r=>{if(typeof r!="string"||!Object.hasOwn(Ne,r))return Promise.resolve(null);let o=de.get(r);return o?(pt&&(o.nulled||o.want!==void 0)&&(o=pt(r,o)),o.asked=!0,o.u):Promise.resolve(t[r]??null)};try{Object.defineProperty(t,"use",{value:e,writable:!0,configurable:!0,enumerable:!1})}catch{}}return t}if(We==="framed"){let t;const e=Ce&&_e.test(Ce)?ge(Ce).catch(s=>{t={f:Ce,e:s}}):Promise.resolve(void 0),r=s=>{if(s.type==="auxclick"&&s.button!==1)return;const h=s.target,g=h&&h.closest?h.closest("a[href],area[href]"):null;if(!g)return;const T=g.getAttribute("href");if(!T)return;let U;try{U=new URL(T,document.baseURI)}catch{return}if((U.protocol==="http:"||U.protocol==="https:")&&U.origin!==location.origin){s.preventDefault();const q=(g.getAttribute("target")??"").toLowerCase(),x=s.type==="auxclick"||s.metaKey||s.ctrlKey||s.shiftKey||s.altKey||!["","_self","_top","_parent"].includes(q);k.post({__frame_nav:!0,url:U.href,newTab:x},"*")}};addEventListener("click",r,!0),addEventListener("auxclick",r,!0);const o={},a=s=>{s.isTrusted&&(o.pointer=!0)},l=s=>{s.isTrusted&&(o.click=!0)};addEventListener("pointermove",a,{capture:!0,passive:!0}),addEventListener("click",l,{capture:!0,passive:!0});const c={cb:null};addEventListener("keydown",s=>c.cb?.(s),!0);const d={cb:null};addEventListener("keydown",s=>d.cb?.(s));const N=Kr();e.then(s=>s?.installEscapeForward?.(c,h=>{Q&&k.post(h,Q)})),e.then(s=>{try{s?.installFocusKeep?.()}catch{}}),e.then(s=>{try{s?.installLightDark?.()}catch{}}),e.then(s=>{if(!s?.wireNav)return;const h=k.port("*");s.wireNav(h,()=>m&&Object.hasOwn(m,"nativeNewTab")?m.nativeNewTab:void 0),removeEventListener("click",r,!0),removeEventListener("auxclick",r,!0),removeEventListener("pointermove",a,!0),removeEventListener("click",l,!0),s.wireEngagement?.(o,h,N)});let C=null;try{C=cn(wr(window.name))}catch{}const R=document.readyState==="loading"?new Promise(s=>document.addEventListener("DOMContentLoaded",()=>s(),{once:!0})):Promise.resolve();let _="dcl",M=!1;R.then(()=>{M=!0});let A=null,w=null;try{w=br(window.name),A=Mt(null,w)}catch{}const I=Zt();let H=null;try{H=Dr(I,A,{post:(s,h)=>k.post(s,h),dcl:R},w)}catch{}e.then(s=>{try{H&&s?.installHotExtras?.(H)}catch{}});let m=null,Z=null,K=0;const J=k.on((s,h,g,T)=>{Kt(h)&&lr(s)&&(T(),m=s.__frame_init,Q=h,J(),clearTimeout(K),Z?.())});if($e){const s=zt===void 0?{__frame_cred:$e}:{__frame_cred:$e,exp:zt};for(const h of ct)try{h.includes("*")||k.post(s,h)}catch{}}k.post({__frame_connect:!0},"*");try{H?.afterConnect()}catch{}const B=setTimeout,D=clearTimeout,W=()=>new Promise(s=>B(s,0));let ae=()=>NaN,pe=()=>[];try{ae=performance.now.bind(performance),pe=performance.getEntriesByType.bind(performance)}catch{}let he=0,F=null;const b=()=>{try{k.post({__frame_alive:!0},"*"),F&&!m&&!M&&!Qt()&&ae()<pn&&(F(),k.post({__frame_init_wait:!0},"*"))}catch{}he=B(b,hn)},j=()=>D(he);addEventListener("load",j,{once:!0});const z=new Promise(s=>{Z=s,F=()=>{D(K),K=B(()=>{F=null,J(),s()},xt)},F()});b();const $=new WeakSet;addEventListener("error",s=>{s.target&&$.add(s.target)},!0);try{en(Pt(),$e,()=>{e.then(s=>{try{s?.drawRefusedNotice?.()}catch{}})})}catch{}const ee=()=>{let s=[];try{s=[...document.querySelectorAll("link[rel~=stylesheet]:not([rel~=alternate])")].filter(g=>!g.sheet&&!g.disabled&&!$.has(g)&&g.getAttribute("href")&&URL.canParse(g.href)&&(!g.media||matchMedia(g.media).matches))}catch{}let h=s.length;return h===0?Promise.resolve():new Promise(g=>{try{const T=lt-ae();T>0&&(_="sheets");const U=B(g,T>0?T<lt?T:lt:0),q=()=>{--h===0&&(D(U),g())};for(const x of s)x.addEventListener("load",q,{once:!0}),x.addEventListener("error",q,{once:!0})}catch{g()}})};R.then(()=>{try{C?.restore()}catch{}});const be=Promise.all([z,R,e]).then(s=>{if(!m||!Q)return;const h=Jt(m),g=m.hostOverlays===!0;if(!g&&!h)return;const T=s[2],U=ie=>{try{return ie?.()===!0}catch{return!1}},q={cover:U(T?.declaresCover),...m.hostSides===!0&&{sides:U(T?.declaresSides)},...T?.answerLayoutCheck&&{checks:!0},...U(T?.declaresNoJump)&&{noJump:!0}};if(g&&k.post({__frame_layout:q},Q),h===void 0)return;const x=Q;return W().then(ee).then(()=>{try{T?.watchBackground?.(ie=>k.post({__frame_layout:{...q,background:ie}},x),h)}catch{}})}),me={cb:null};k.on((s,h)=>{if(Kt(h)&&cr(s)){try{C?.promoted()}catch{}me.cb?.()}}),z.then(async()=>{if(!m||!Q){mt();try{H?.onNoInit()}catch{}return}if(Xt(m.theme),m.hostVisible===!1&&e.then(i=>i?.applyHostVisible?.(!1,N)),m.hostKeys!==void 0){const i=Q,v=m.hostKeys;e.then(p=>p?.installHostKeyForward?.(d,v,E=>k.post(E,i),k.port(i)))}try{H?.onInit(m.hot,Q)}catch{}const s=Q,h=k.port(s),g=(i,v)=>k.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:i,phase:v}},s),T=(i,v,p)=>{new Promise(E=>E(bn(v,p))).then(E=>g(i,E),()=>g(i))},U=i=>k.post({__frame_cap_recovered:{cap:i}},s);let q=m.brokerGen;const x=()=>H?.boot.ver??"",ie=x(),G=(i,v)=>{const p=x();D(v.t),v.sent=!0,v.want=p,v.t=B(()=>{v.done||(v.sent=!1,Fe(v,p))},xt),k.post({__frame_cap_want:!0,cap:i,ver:p},s)},Ye=(i,v)=>{const p=de.get(i.cap),E=Ne[i.cap];if(!v||!p||p.done||p.want!==i.ver||!_e.test(E))return;if(D(p.t),p.want=void 0,q=i.brokerGen??q,i.ver!==x()){G(i.cap,p);return}if(!i.grant||i.cap==="network"){Fe(p,i.ver);return}const te=we,V=we={...te,capabilities:{...te.capabilities,[i.cap]:i.grant},capBudgets:{...te.capBudgets,[i.cap]:{...te.capBudgets[i.cap],...i.budgets}}};ge(E).then(re=>{Ge.has(E)&&U(i.cap),V.brokerGen=q,vt=!0;try{re?.install?.(V)}catch{g(i.cap,"install")}finally{vt=!1}},re=>T(i.cap,E,re)).then(()=>{p.done||Fe(p,i.ver)})};let oe=!1,Ie=!1;k.on((i,v,p)=>{if(v!==s)return;try{if(H?.onShell(i))return}catch{}if(fr(i)&&Xt(i.__frame_theme.theme),Nr(i)&&Ye(i,p),p&&Cr(i)&&(q=i.brokerGen??q),ur(i)){const V=i.__frame_host_visible.visible;e.then(re=>re?.applyHostVisible?.(V,N))}i?.__frame_native_new_tab_off&&delete m?.nativeNewTab,i?.__frame_layout_check&&e.then(V=>V?.answerLayoutCheck?.(i,re=>k.post({__frame_layout_verdict:re},s)));const E=i?.__fc_mode;E&&typeof E=="object"&&!oe&&ut&&_e.test(ut)&&(oe=!0,ge(ut).then(V=>V.install?.(s,E.on===!0,h)).catch(()=>{}));const te=i?.__ft_cmd;te&&typeof te=="object"&&!Ie&&ft&&_e.test(ft)&&(Ie=!0,ge(ft).then(V=>V.install?.(s,te,h)).catch(()=>{}))});const He=Object.keys(m.capabilities??{}),ve=He.filter(i=>Object.hasOwn(Ne,i)).map(i=>[i,Ne[i]]).filter(i=>typeof i[1]=="string"&&_e.test(i[1])),se=s;let je=!1,qe=()=>{};const Be=new Promise(i=>{qe=()=>{je=!0,i()}}),Ee=()=>(je||(_="caps"),Be),Se=A!==null||Tt(m.hot)||m.hostVisible===!1||m.hostOverlays===!0;M&&(_="init");const Je=Jt(m)!==void 0,ke=R.then(()=>(Je&&Ee(),Je?be:void 0)).then(()=>Se?Ee():W()).then(ee).then(()=>{let i=!0;try{i=Se||Qt()}catch{}return i?Ee():void 0}).then(()=>{j();const i=ir(pe,ae);let v=!1;try{v=!C?.short()&&!location.hash&&!document.querySelector("iframe,video,object,embed")&&![...document.querySelectorAll("script")].some(p=>p.src&&p.async)&&[...document.querySelectorAll("img")].every(p=>p.complete)}catch{}k.post(i?{__frame_ready:!0,nav:i,gate:_,steady:v}:{__frame_ready:!0,gate:_,steady:v},se),e.then(p=>{p?.installSizeReporter?.(se,me,h),p?.installPaintReporter?.(h),p?.installDrawnReporter?.(h,m?.drawnAtRest===!0)}),e.then(p=>{try{p?.installTabStop?.(E=>k.post(E,se))}catch{}})}),Re=await Promise.allSettled(ve.map(([,i])=>ge(i))),le=await e;if(le?.buildBoot||(t?T("_transforms",t.f,t.e):g("_transforms")),le?.buildBoot)try{we=le.buildBoot(m,le.TRANSFORMS??{},{shellOrigin:se,mount:yt,shell:h},i=>k.post({__frame_cap_telemetry:i},se))}catch{g("_transforms","install"),we=Vt(m,se,h)}else we=Vt(m,se,h);le?.buildBoot&&Ge.has(Ce??"")&&U("_transforms");const De=we;De.brokerGen=q;try{le?.installAnchorMirror?.(h)}catch{}Re.forEach((i,v)=>{const[p,E]=ve[v];if(i.status!=="fulfilled"){T(p,E,i.reason);return}Ge.has(E)&&U(p);try{i.value?.install?.(De)}catch{g(p,"install")}});const Ue=m.capWants===!0,Xe=m.usable,xe=i=>!!x()&&Sn(Xe,i)&&!He.includes(i);Ue&&(pt=(i,v)=>{const p=x();if(!p)return v;if(!v.nulled)return v.want!==p&&G(i,v),v;if(p===v.ver&&(v.sent||!xe(i)))return v;const E=ht();return de.set(i,E),G(i,E),E}),mt(ie,Ue?(i,v)=>x()!==ie||xe(i)?G(i,v):Fe(v,ie):void 0),qe(),await ke})}else st&&(Zt(),un(st,ct,ge,{settle:mt,mount:yt}))})();</script><!-- /frame-runtime -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiloControl simulación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: producto agtech real, claro y operativo, para el productor y el jurado
+   IDEA: el campo visto desde arriba, con las silobolsas como objetos vivos que "hablan"
+   PICTURE: el celular del productor junto al mapa del campo con bolsas, gateway y radio LoRa
+   COLOUR and TYPE: verde lote #1f4a33, grano #e0ac2b, alarma #d7372b; Archivo
+   LAYOUT: celular a la izquierda, tablero a la derecha; abajo motor de eventos, flujo de datos y registro */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0f1411);--card:light-dark(#ffffff,#18201b);--ink:light-dark(#17211b,#e7eee9);--mut:light-dark(#5a6a60,#9badA2);--line:light-dark(#dde4dd,#2b362f);--soft:light-dark(#eef2ec,#1f2a23);--field:#1f4a33;--field2:light-dark(#d9e6d2,#22352a);--gold:#e0ac2b;--ok:#2f9e5b;--warn:#d9961a;--bad:#d7372b;--stale:#7f8e96}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--field);color:#fff;border-color:var(--field)}
+.dang{background:var(--bad);color:#fff;border-color:var(--bad)}
+header{background:var(--field);color:#fff;padding:22px max(4vw,16px) 20px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.05;text-wrap:balance}
+header p{margin:6px 0 0;color:#cfe0d4;max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl button,.ctl select{background:#ffffff1a;border:1px solid #ffffff40;color:#fff;min-height:44px;border-radius:10px;padding:8px 12px}
+.ctl select option{color:#000}
+.clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.main{display:grid;grid-template-columns:390px minmax(0,1fr);gap:24px;padding:24px max(4vw,16px);max-width:1500px;margin:auto}
+@media(max-width:1020px){.main{grid-template-columns:minmax(0,1fr)}.phonewrap{justify-self:center}}
+.phonewrap{position:sticky;top:12px;align-self:start}
+@media(max-width:1020px){.phonewrap{position:static}}
+.phone{width:min(370px,92vw);height:740px;border-radius:44px;background:#0c0f0d;padding:12px;box-shadow:0 20px 50px #0004}
+.scr{height:100%;border-radius:34px;background:var(--bg);overflow:auto;position:relative}
+.sbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 18px 8px;background:var(--field);color:#fff;font-size:13px;font-weight:600}
+.sbar button{min-height:30px;padding:2px 10px;font-size:13px;background:#ffffff22;border-color:#ffffff44;color:#fff;border-radius:20px}
+.sbar .off{background:var(--bad);border-color:var(--bad)}
+.pv{padding:14px 16px 24px}
+.pv h2{margin:4px 0 2px;font-size:24px;line-height:1.1}
+.sub{color:var(--mut);font-size:14px}
+.big{width:100%;margin:12px 0;min-height:56px;font-size:17px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:12px;background:var(--card);font-weight:500}
+.item b{display:block}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--ok)}
+.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.dot.stale{background:var(--stale)}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:600;color:#fff;background:var(--ok);white-space:nowrap}
+.chip.warn{background:var(--warn)}.chip.bad{background:var(--bad)}.chip.stale{background:var(--stale)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.al{border-left:4px solid var(--warn);padding:6px 10px;margin:6px 0;background:var(--soft);border-radius:6px;font-size:14px}
+.al.bad{border-color:var(--bad)}.al.stale{border-color:var(--stale)}
+.sens{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px 10px;font-size:14px;align-items:baseline}
+.sens .n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right}
+.back{min-height:36px;padding:4px 10px;border:0;background:none;color:var(--field);font-weight:700}
+:root[data-theme=dark] .back{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:var(--gold)}}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.view{aspect-ratio:1;border-radius:18px;background:#111;position:relative;overflow:hidden;margin:10px 0}
+.view::before{content:"";position:absolute;inset:18%;border:3px solid var(--gold);border-radius:12px}
+.view::after{content:"";position:absolute;left:18%;right:18%;height:2px;background:var(--bad);top:50%;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{top:20%}to{top:80%}}
+.qrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qrs button{padding:6px;display:grid;gap:2px;justify-items:center;font-size:12px;min-height:0}
+.qrs svg{width:100%;height:auto;background:#fff;border-radius:4px}
+.photo{width:100%;border-radius:10px;margin-top:8px}
+.dash{display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .v{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .l{font-size:14px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 10px;font-size:19px;line-height:1.2}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.map svg{width:100%;height:auto;display:block;border-radius:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.feed{max-height:360px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:var(--soft)}
+tbody tr{cursor:pointer}
+.fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.prices{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.prices label{margin:0}.prices input{width:110px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr) 90px minmax(0,1fr) 90px minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.nd{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;min-height:72px;display:grid;align-content:center}
+.nd b{display:block}
+.nd.down{border-color:var(--bad);color:var(--bad)}
+.ar{text-align:center;font-size:12px;color:var(--mut);position:relative;padding-top:14px}
+.ar::before{content:"";position:absolute;top:6px;left:0;right:8px;height:2px;background:var(--line)}
+.ar::after{content:"";position:absolute;top:2px;right:0;border:5px solid transparent;border-left:9px solid var(--line)}
+.ar.on::before{background:var(--gold);animation:fl .9s ease-out}
+.ar.on::after{border-left-color:var(--gold)}
+.ar.cut::before{background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 10px)}
+@keyframes fl{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.ar{padding:2px 0 2px 0}.ar::before,.ar::after{display:none}.ar::before{content:none}.ar{font-weight:600}.ar:not(.sp)::after{content:"↓";display:block;position:static;border:0;font-size:18px}}
+.sp{visibility:hidden}
+@media(max-width:760px){.sp{display:none}}
+.ev{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.ev select{width:auto}
+.log{font:13px/1.45 ui-monospace,Menlo,monospace;background:#0f1a14;color:#cfe6d6;border-radius:12px;padding:12px;max-height:260px;overflow:auto}
+.log div{white-space:pre-wrap;overflow-wrap:anywhere}
+.log .lora{color:#f3c75a}.log .ble{color:#7cc4ff}.log .phone{color:#b59cff}.log .nube{color:#8fe3a8}.log .dup{color:#ff9c8f}
+.note{font-size:13px;color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:grid;gap:8px;z-index:9;width:min(520px,92vw)}
+#toast div{background:#123222;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px #0005;font-size:14px;animation:tin .25s ease-out}
+#toast div.bad{background:var(--bad)}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.foot{padding:0 max(4vw,16px) 40px;max-width:1500px;margin:auto}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SiloControl: simulación del sistema completo</h1>
+    <p>Sensores dentro de las silobolsas, gateway LoRa, celular sin señal, nube y tablero, todo funcionando. Usá los eventos de abajo para romper una bolsa o cortar la señal y mirá cómo viaja cada dato.</p>
+  </div>
+  <div class="ctl">
+    <span class="clock" id="clock"></span>
+    <button id="play" aria-label="Pausar o reanudar">Pausar</button>
+    <select id="speed" aria-label="Velocidad">
+      <option value="1">1 hora por segundo</option>
+      <option value="6" selected>6 horas por segundo</option>
+      <option value="24">1 día por segundo</option>
+    </select>
+    <button id="reset">Reiniciar</button>
+  </div>
+</header>
+
+<div class="main">
+  <div class="phonewrap">
+    <div class="phone"><div class="scr" id="scr"></div></div>
+    <p class="note" style="text-align:center">App de campo del productor (celular)</p>
+  </div>
+
+  <div class="dash">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="two">
+      <div class="card map">
+        <h3>Campo La Esperanza, Casilda: mapa de silobolsas</h3>
+        <div id="map"></div>
+        <div class="legend">
+          <span><i class="dot"></i>Sin novedades</span><span><i class="dot warn"></i>Atención</span><span><i class="dot bad"></i>Urgente</span><span><i class="dot stale"></i>Sin datos recientes</span><span>Círculo punteado: alcance del gateway LoRa</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Alertas</h3>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="chT">CO2 dentro de la bolsa</h3>
+      <div class="fig" id="chart"><svg id="chs"></svg></div>
+      <p class="note">Lo que conoce la nube: tres sensores por bolsa (uno cada ~20 m). Líneas punteadas: 8.000 ppm atención, 12.000 ppm urgente, 1.200 ppm posible rotura. Umbrales de ejemplo para la demo.</p>
+    </div>
+
+    <div class="card">
+      <h3>Inventario en silobolsas</h3>
+      <div class="prices">
+        <label>Soja (USD/t)<input id="pSoja" type="number" value="300" inputmode="decimal"></label>
+        <label>Maíz (USD/t)<input id="pMaiz" type="number" value="180" inputmode="decimal"></label>
+        <label>Trigo (USD/t)<input id="pTrigo" type="number" value="200" inputmode="decimal"></label>
+        <span class="note">Precios de referencia editables, no son cotizaciones reales.</span>
+      </div>
+      <table class="stack" style="margin-top:12px">
+        <thead><tr><th>Bolsa</th><th>Grano</th><th class="r">Toneladas</th><th class="r">Días</th><th class="r">CO2 máx.</th><th>Último dato</th><th>Enlace</th><th>Estado</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+      <div id="fletes"></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot dash">
+  <div class="card">
+    <h3>Motor de eventos: provocá situaciones reales</h3>
+    <div class="ev">
+      <label>Bolsa<select id="evBag"></select></label>
+      <button class="dang" data-ev="rotura">Romper la bolsa</button>
+      <button data-ev="det">Iniciar deterioro del grano</button>
+      <button data-ev="mov">Animal sobre la bolsa</button>
+      <button data-ev="fix">Reparar y normalizar</button>
+      <button id="gwBtn">Cortar gateway</button>
+      <button id="netBtn">Quitar señal al celular</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cómo viaja cada dato</h3>
+    <div class="flow" id="flow"></div>
+    <p class="note">El QR nunca cambia: solo tiene el link fijo de la bolsa. Los datos viven en la nube. Cada lectura tiene un ID único (sensor + hora), así que si llega dos veces se descarta.</p>
+  </div>
+
+  <div class="card">
+    <h3>Registro del sistema</h3>
+    <div class="log" id="log"></div>
+  </div>
+  <p class="note">Campo, productor, bolsas y lecturas son datos de ejemplo generados por la simulación.</p>
+</div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+{
+const H=3600e3, DAY=24*H;
+const T0=new Date(2026,10,28,8,0).getTime();
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const LIM={Soja:13,'Maíz':14.5,Trigo:14};
+const RANK={ok:0,stale:1,warn:2,bad:3};
+const LBL={ok:'Sin novedades',stale:'Sin datos',warn:'Atención',bad:'Urgente'};
+const pad=n=>String(n).padStart(2,'0');
+const fmt=t=>{const d=new Date(t);return `${DIAS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:00`};
+const fmtD=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nf=n=>Math.round(n).toLocaleString('es-AR');
+const ago=t=>{if(!t)return 'nunca';const h=Math.round((S.t-t)/H);return h<1?'recién':h<48?`hace ${h} h`:`hace ${Math.round(h/24)} días`};
+
+let S;
+function mkBag(id,grano,tn,hum,dias,x,y,link,insp){
+  return {id,grano,tn,hum,emb:T0-dias*DAY,x,y,link,insp:T0-insp*DAY,photo:null,
+    nodes:[1,2,3].map(i=>{const base=3000+Math.random()*2000;return {id:id+'-S'+i,base,co2:base,temp:20,hr:62,bat:45+Math.random()*55,mode:'ok',det:0,mov:false,buf:[]}})};
+}
+function init(){
+  S={t:T0-96*H,run:true,speed:6,gw:true,online:true,screen:'home',sel:'B-03',phone:[],cloud:new Set(),byNode:{},
+     active:new Map(),feed:[],log:[],cnt:{lora:0,ble:0,phone:0,cloud:0,dup:0,buf:0},prev:{},quiet:true,preSync:false,fletes:[],
+     price:{Soja:+$('pSoja').value||0,'Maíz':+$('pMaiz').value||0,Trigo:+$('pTrigo').value||0},step:{lora:0,buf:0,sample:null}};
+  S.bags=[
+    mkBag('B-01','Soja',210,12.8,95,140,70,'lora',6),
+    mkBag('B-02','Soja',195,13.1,92,140,118,'lora',6),
+    mkBag('B-03','Maíz',240,14.6,60,290,86,'lora',9),
+    mkBag('B-04','Maíz',230,13.9,58,290,134,'lora',9),
+    mkBag('B-05','Trigo',180,13.5,150,210,210,'lora',25),
+    mkBag('B-06','Soja',205,12.9,40,500,60,'ble',4),
+    mkBag('B-07','Maíz',220,14.0,190,500,170,'ble',12),
+    mkBag('B-08','Trigo',160,13.2,20,500,280,'ble',3)];
+  const b3=S.bags[2].nodes[1]; b3.mode='deterioro'; b3.det=4;
+  for(let i=0;i<96;i++){S.preSync=i<24;hourStep(true)}
+  S.preSync=false;S.t=T0;
+  evalAlerts();S.quiet=false;
+  log('nube','Sistema iniciado. 8 bolsas, 24 sensores. Las bolsas B-06 a B-08 están fuera del alcance LoRa: sus datos esperan al celular.');
+  S.prev={...S.cnt};
+  renderAll(true);
+}
+
+function hourStep(pre){
+  if(!pre)S.t+=H; else S.t+=H;
+  const hr=new Date(S.t).getHours();
+  const amb=21+7*Math.sin((hr-9)/24*2*Math.PI);
+  for(const b of S.bags){for(const n of b.nodes){
+    let target=n.base,k=.25;
+    if(n.mode==='deterioro'){n.det+=1;target=n.base+n.det*320}
+    if(n.mode==='rotura'){target=470;k=.6}
+    n.co2=Math.max(420,n.co2+(target-n.co2)*k+(Math.random()-.5)*260);
+    n.temp+=((amb*.35+19*.65+n.det*.07)-n.temp)*.3;
+    n.hr+=((n.mode==='rotura'?80:62+n.det*.12)-n.hr)*.3+(Math.random()-.5);
+    n.bat=Math.max(0,n.bat-.015);
+    const r={id:n.id+'@'+S.t,node:n.id,bag:b.id,t:S.t,co2:Math.round(n.co2),temp:+n.temp.toFixed(1),hr:Math.round(n.hr),bat:Math.round(n.bat),mov:n.mov};
+    n.mov=false;
+    if(b.link==='lora'&&S.gw){
+      if(n.buf.length)flushNode(n,'lora');
+      send(r,'lora',pre);
+      if(!pre){S.step.lora++;S.step.sample=r;if(Math.random()<.03)send(r,'lora',false)}
+    }else if(pre&&S.preSync){send(r,'ble',true)}
+    else{n.buf.push(r);if(n.buf.length>3000)n.buf.shift();if(!pre){S.step.buf++;S.cnt.buf++}}
+  }}
+}
+function send(r,via,quiet){
+  if(S.cloud.has(r.id)){S.cnt.dup++;if(!quiet)log('dup',`Lectura repetida de ${r.node} (${fmt(r.t)}): ya estaba en la nube, se descarta`);return false}
+  S.cloud.add(r.id);
+  (S.byNode[r.node]||(S.byNode[r.node]=[])).push(r);
+  if(!quiet){S.cnt[via]++;S.cnt.cloud++}
+  return true;
+}
+function flushNode(n,via){
+  const items=n.buf.splice(0);let ok=0;
+  for(const r of items){if(send(r,via,true))ok++}
+  S.byNode[n.id]&&S.byNode[n.id].sort((a,b)=>a.t-b.t);
+  S.cnt[via]+=ok;S.cnt.cloud+=ok;
+  if(items.length)log(via,`${n.id}: ${items.length} lecturas guardadas en el sensor llegaron a la nube`);
+}
+function syncBle(b){
+  let tot=0;
+  for(const n of b.nodes){const items=n.buf.splice(0);tot+=items.length;for(const r of items)S.phone.push({k:'lect',r})}
+  S.cnt.ble+=tot;
+  log('ble',`Celular conectado por Bluetooth a ${b.id}: descargó ${tot} lecturas`);
+  toast(`${b.id}: ${tot} lecturas descargadas por Bluetooth`);
+  if(S.online)flushPhone();else log('phone',`Sin señal: ${S.phone.length} registros esperan en el celular`);
+}
+function flushPhone(){
+  if(!S.phone.length)return;
+  const q=S.phone.splice(0);let lect=0,ops=0;const touched=new Set();
+  for(const it of q){
+    if(it.k==='lect'){if(send(it.r,'phone',true)){lect++;touched.add(it.r.node)}}
+    else{ops++;applyOp(it)}
+  }
+  touched.forEach(id=>S.byNode[id].sort((a,b)=>a.t-b.t));
+  S.cnt.phone+=q.length;S.cnt.cloud+=lect;
+  log('phone',`Celular con señal: subió ${lect} lecturas y ${ops} cargas manuales a la nube`);
+  evalAlerts();
+}
+function applyOp(it){
+  const b=S.bags.find(x=>x.id===it.bag);
+  if(it.k==='insp'&&b){
+    b.insp=it.t;if(it.photo)b.photo=it.photo;b.lastInsp=it;
+    S.feed.unshift({bag:b.id,lvl:it.estado==='Sin novedades'||it.estado==='Parche realizado'?'ok':'warn',msg:`Inspección: ${it.estado}${it.hum?` · humedad medida ${it.hum}%`:''}${it.notas?` · ${it.notas}`:''}`,t:it.t});
+    if(it.estado==='Parche realizado')b.nodes.forEach(n=>{n.mode='ok';n.det=0});
+  }
+  if(it.k==='retiro'&&b){
+    const tn=Math.min(b.tn,it.tn);b.tn=Math.round((b.tn-tn)*10)/10;
+    S.fletes.unshift({bag:b.id,grano:b.grano,tn,dest:it.dest,t:it.t,cam:Math.ceil(tn/30)});
+    S.feed.unshift({bag:b.id,lvl:'ok',msg:`Retiro de ${tn} t hacia ${it.dest}: pedido de flete por ${Math.ceil(tn/30)} camión(es)`,t:it.t});
+  }
+  if(it.k==='alta'){
+    const n=S.bags.length+1,id='B-'+pad(n);
+    const nb=mkBag(id,it.grano,it.tn,it.hum,0,380+((n*37)%120),250+((n*23)%70),it.link,0);
+    nb.emb=it.t;nb.insp=it.t;S.bags.push(nb);fillEv();
+    S.feed.unshift({bag:id,lvl:'ok',msg:`Bolsa nueva dada de alta: ${it.grano}, ${it.tn} t, con 3 sensores`,t:it.t});
+  }
+}
+function evalAlerts(){
+  const now=S.t,found=new Map();
+  for(const b of S.bags){
+    const add=(type,lvl,msg)=>{const k=b.id+'|'+type,ex=found.get(k);if(!ex||RANK[lvl]>RANK[ex.lvl])found.set(k,{bag:b.id,type,lvl,msg})};
+    let lastT=0;
+    b.nodes.forEach((n,i)=>{
+      const a=S.byNode[n.id]||[];if(!a.length)return;
+      const L=a[a.length-1];lastT=Math.max(lastT,L.t);
+      const prev=a.slice(-8,-1),avg=prev.length?prev.reduce((s,r)=>s+r.co2,0)/prev.length:L.co2;
+      if(L.co2<1200&&(avg>2000||L.co2<800))add('rotura','bad',`Posible rotura cerca del sensor ${i+1}: el CO2 cayó a ${nf(L.co2)} ppm, entró aire`);
+      else if(L.co2>12000)add('det','bad',`Deterioro activo en sensor ${i+1}: CO2 ${nf(L.co2)} ppm`);
+      else if(L.co2>8000)add('det','warn',`CO2 en aumento en sensor ${i+1}: ${nf(L.co2)} ppm`);
+      if(a.slice(-6).some(r=>r.mov))add('mov','warn',`Movimiento detectado en sensor ${i+1}: posible animal o golpe`);
+      if(L.bat<20)add('bat','warn',`Batería baja en sensor ${i+1} (${L.bat}%)`);
+    });
+    if(now-lastT>24*H)add('stale','stale',`${lastT?'Sin datos en la nube '+ago(lastT):'Todavía sin datos en la nube'}${b.link==='ble'?': pasar con el celular para descargar':': revisar el gateway'}`);
+    const d=(now-b.emb)/DAY;if(d>180)add('dias','warn',`${Math.round(d)} días embolsada: conviene priorizar su venta`);
+    const di=(now-b.insp)/DAY;if(di>21)add('insp','warn',`Sin inspección visual hace ${Math.round(di)} días`);
+    if(b.hum>LIM[b.grano])add('hum','warn',`Embolsada con ${b.hum}% de humedad (referencia ${LIM[b.grano]}%)`);
+  }
+  for(const [k,a] of found){const o=S.active.get(k);
+    if(!o||o.lvl!==a.lvl){S.feed.unshift({...a,t:now});if(a.lvl==='bad'&&!S.quiet)toast(`WhatsApp a Juan (simulado): ${a.bag}. ${a.msg}`,'bad')}}
+  for(const [k,o] of S.active){if(!found.has(k)&&o.type!=='stale'&&!S.quiet)S.feed.unshift({bag:o.bag,lvl:'ok',msg:`Resuelto: ${o.msg.split(':')[0]}`,t:now})}
+  S.active=found;if(S.feed.length>40)S.feed.length=40;
+}
+const bagAlerts=id=>[...S.active.values()].filter(a=>a.bag===id).sort((a,b)=>RANK[b.lvl]-RANK[a.lvl]);
+const status=id=>{const a=bagAlerts(id);return a.length?a[0].lvl:'ok'};
+const pend=b=>b.nodes.reduce((s,n)=>s+n.buf.length,0);
+const phonePend=id=>S.phone.filter(p=>(p.r&&p.r.bag===id)||p.bag===id).length;
+function lastOf(n){const a=S.byNode[n.id]||[];let L=a[a.length-1]||null;for(const p of S.phone)if(p.r&&p.r.node===n.id&&(!L||p.r.t>L.t))L=p.r;return L}
+
+function log(src,msg){S.log.unshift({t:S.t,src,msg});if(S.log.length>80)S.log.length=80}
+function toast(msg,cls){const d=document.createElement('div');d.textContent=msg;if(cls)d.className=cls;$('toast').prepend(d);setTimeout(()=>d.remove(),4200);while($('toast').children.length>3)$('toast').lastChild.remove()}
+
+function qr(id){
+  let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;
+  const N=21;let s='';const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return h%100};
+  const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const inF=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!inF&&rnd()<48)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#000"/>`}
+  return `<svg viewBox="-1 -1 23 23" role="img" aria-label="QR de ${id} (simulado)"><rect x="-1" y="-1" width="23" height="23" fill="#fff"/>${s}${fin(0,0)}${fin(14,0)}${fin(0,14)}</svg>`;
+}
+
+/* ---------- celular ---------- */
+function renderPhone(force){
+  if(!force&&['insp','retiro','alta'].includes(S.screen))return;
+  const sc=$('scr'),top=sc.scrollTop;
+  const q=S.phone.length;
+  let h=`<div class="sbar"><span>${pad(new Date(S.t).getHours())}:00</span><span>${q?q+' en cola':'Todo sincronizado'}</span><button data-act="net" class="${S.online?'':'off'}">${S.online?'Con señal':'Sin señal'}</button></div><div class="pv">`;
+  const b=S.bags.find(x=>x.id===S.sel);
+  if(S.screen==='home'){
+    h+=`<h2>Mis silobolsas</h2><div class="sub">Juan Pérez · Campo La Esperanza</div>
+    <button class="pri big" data-act="scan">Escanear QR de una bolsa</button>`;
+    h+=S.bags.map(x=>{const st=status(x.id);return `<button class="item" data-act="open" data-bag="${x.id}"><i class="dot ${st}"></i><span style="flex:1"><b>${x.id} · ${x.grano}</b><span class="sub">${nf(x.tn)} t · ${x.link==='lora'?'LoRa':'Bluetooth'}${pend(x)?` · ${pend(x)} lecturas en el sensor`:''}</span></span><span class="chip ${st}">${LBL[st]}</span></button>`}).join('');
+    const pa=S.phone.filter(p=>p.k==='alta');
+    h+=pa.map(p=>`<div class="item"><i class="dot stale"></i><span><b>Nueva · ${esc(p.grano)}</b><span class="sub">${p.tn} t · pendiente de subir</span></span></div>`).join('');
+    h+=`<button class="big" data-act="alta">+ Dar de alta una bolsa</button>`;
+  }
+  else if(S.screen==='scan'){
+    h+=`<button class="back" data-act="home">← Volver</button><h2>Escanear QR</h2><div class="view"></div>
+    <div class="sub" style="margin-bottom:8px">Simulación: tocá el QR de la bolsa que tenés enfrente.</div>
+    <div class="qrs">${S.bags.map(x=>`<button data-act="read" data-bag="${x.id}">${qr(x.id)}<span>${x.id}</span></button>`).join('')}</div>`;
+  }
+  else if(S.screen==='ficha'&&b){
+    const st=status(b.id),al=bagAlerts(b.id),pp=pend(b),pq=phonePend(b.id);
+    h+=`<button class="back" data-act="home">← Mis bolsas</button>
+    <h2>${b.id} · ${b.grano}</h2><div class="sub">${nf(b.tn)} t · embolsada el ${fmtD(b.emb)} (${Math.round((S.t-b.emb)/DAY)} días)</div>
+    <p><span class="chip ${st}">${LBL[st]}</span></p>
+    ${al.map(a=>`<div class="al ${a.lvl}">${esc(a.msg)}</div>`).join('')}
+    <div class="box"><div class="sens"><span></span><span class="sub">CO2 ppm</span><span class="sub">Temp.</span><span class="sub">HR aire</span>
+    ${b.nodes.map((n,i)=>{const L=lastOf(n);return `<span class="sub">S${i+1}</span>${L?`<span class="n" style="color:${L.co2>8000||L.co2<1200?'var(--bad)':'inherit'}">${nf(L.co2)}</span><span class="n">${L.temp}°</span><span class="n">${L.hr}%</span>`:'<span>-</span><span>-</span><span>-</span>'}`}).join('')}
+    </div><div class="sub" style="margin-top:6px">Último dato en el celular: ${ago(Math.max(0,...b.nodes.map(n=>(lastOf(n)||{t:0}).t)))}</div></div>
+    ${pp?`<div class="al">${pp} lecturas guardadas en los sensores, todavía sin enviar</div>`:''}
+    ${pq?`<div class="al stale">${pq} registros en este celular esperando señal</div>`:''}
+    ${pp?`<button class="pri big" data-act="ble">Conectar por Bluetooth y descargar</button>`:''}
+    <div class="row2"><button data-act="insp">Nueva inspección</button><button data-act="retiro">Retirar o vender</button></div>
+    <div class="box"><dl class="kv">
+      <dt>Humedad al embolsar</dt><dd>${b.hum}%</dd>
+      <dt>Última inspección</dt><dd>${ago(b.insp)}</dd>
+      <dt>Enlace de sensores</dt><dd>${b.link==='lora'?'LoRa (automático)':'Bluetooth (al pasar)'}</dd>
+      <dt>Batería mínima</dt><dd>${Math.min(...b.nodes.map(n=>Math.round(n.bat)))}%</dd>
+      <dt>Valor estimado</dt><dd>USD ${nf(b.tn*(S.price[b.grano]||0))}</dd></dl></div>
+    ${b.photo?`<div class="box"><div class="sub">Foto de la última inspección</div><img class="photo" src="${b.photo}" alt="Foto de la inspección de ${b.id}"></div>`:''}
+    <div class="box" style="display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center">${qr(b.id)}<div class="sub">QR fijo pegado en la bolsa. Solo contiene el link silocontrol.app/b/${b.id}. Los datos se leen de la nube.</div></div>`;
+  }
+  else if(S.screen==='insp'&&b){
+    h+=`<button class="back" data-act="ficha">← ${b.id}</button><h2>Inspección de ${b.id}</h2>
+    <form id="fInsp"><label for="iE">Estado de la bolsa</label><select id="iE"><option>Sin novedades</option><option>Rotura o agujero</option><option>Animales o pisadas</option><option>Agua acumulada</option><option>Parche realizado</option></select>
+    <label for="iH">Humedad medida (%)</label><input id="iH" type="number" step="0.1" inputmode="decimal" placeholder="Ej. 13,4">
+    <label for="iF">Foto</label><input id="iF" type="file" accept="image/*">
+    <label for="iN">Notas</label><textarea id="iN" rows="3" placeholder="Ej. agujero chico en la cabecera"></textarea>
+    <button class="pri big" type="submit">Guardar inspección</button></form>
+    <div class="sub">Se guarda primero en el celular. Si no hay señal, se sube sola cuando vuelva.</div>`;
+  }
+  else if(S.screen==='retiro'&&b){
+    h+=`<button class="back" data-act="ficha">← ${b.id}</button><h2>Retirar de ${b.id}</h2><div class="sub">Disponible: ${nf(b.tn)} t de ${b.grano}</div>
+    <form id="fRet"><label for="rT">Toneladas a retirar</label><input id="rT" type="number" min="1" max="${b.tn}" value="${Math.min(60,b.tn)}" required>
+    <label for="rD">Destino</label><select id="rD"><option>Acopio Casilda</option><option>Terminal puerto Timbúes</option><option>Terminal puerto San Lorenzo</option><option>Otro comprador</option></select>
+    <button class="pri big" type="submit">Confirmar y pedir flete</button></form>
+    <div class="sub">Se calcula un camión cada 30 t y queda registrado el descuento de stock.</div>`;
+  }
+  else if(S.screen==='alta'){
+    h+=`<button class="back" data-act="home">← Mis bolsas</button><h2>Nueva silobolsa</h2>
+    <form id="fAlta"><label for="aG">Grano</label><select id="aG"><option>Soja</option><option>Maíz</option><option>Trigo</option></select>
+    <div class="row2"><div><label for="aT">Toneladas</label><input id="aT" type="number" value="200" min="1" required></div><div><label for="aH">Humedad (%)</label><input id="aH" type="number" step="0.1" value="13" required></div></div>
+    <label for="aL">Sensores</label><select id="aL"><option value="ble">Bluetooth (lote lejos del casco)</option><option value="lora">LoRa (dentro del alcance)</option></select>
+    <button class="pri big" type="submit">Guardar y generar QR</button></form>`;
+  }
+  h+='</div>';
+  sc.innerHTML=h;sc.scrollTop=force?0:top;
+}
+$('scr').addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='net'){toggleNet();return}
+  if(a==='open'||a==='read'){S.sel=el.dataset.bag;S.screen='ficha';if(a==='read'){toast(`QR leído: abre silocontrol.app/b/${S.sel}`);log('phone',`QR escaneado: ${S.sel} (solo un ID, los datos se buscan en la base)`)}renderAll(true);return}
+  if(a==='ble'){el.textContent='Conectando…';el.disabled=true;const b=S.bags.find(x=>x.id===S.sel);setTimeout(()=>{syncBle(b);renderAll(true)},700);return}
+  if(['home','scan','ficha','insp','retiro','alta'].includes(a)){S.screen=a;renderPhone(true)}
+});
+$('scr').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='fInsp'){
+    const file=$('iF').files[0];let photo=null;try{if(file)photo=URL.createObjectURL(file)}catch(_){}
+    S.phone.push({k:'insp',bag:S.sel,t:S.t,estado:$('iE').value,hum:$('iH').value,notas:$('iN').value.slice(0,200),photo});
+    toast(S.online?'Inspección guardada y subida':'Inspección guardada en el celular, se sube al volver la señal');
+  }
+  if(f.id==='fRet'){const tn=Math.max(0,+$('rT').value||0);if(!tn)return;S.phone.push({k:'retiro',bag:S.sel,t:S.t,tn,dest:$('rD').value});toast(S.online?'Retiro registrado y flete pedido':'Retiro guardado offline, se envía al volver la señal')}
+  if(f.id==='fAlta'){S.phone.push({k:'alta',t:S.t,grano:$('aG').value,tn:Math.max(1,+$('aT').value||1),hum:+$('aH').value||13,link:$('aL').value});toast(S.online?'Bolsa creada con su QR':'Bolsa guardada offline')}
+  log('phone',`Carga manual guardada en el celular (${f.id==='fInsp'?'inspección':f.id==='fRet'?'retiro':'alta'})`);
+  if(S.online)flushPhone();
+  S.screen=f.id==='fAlta'?'home':'ficha';renderAll(true);
+});
+
+/* ---------- tablero ---------- */
+function renderDash(){
+  const tot={Soja:0,'Maíz':0,Trigo:0};let val=0,bad=0,warn=0,buf=0;
+  for(const b of S.bags){tot[b.grano]+=b.tn;val+=b.tn*(S.price[b.grano]||0);const st=status(b.id);if(st==='bad')bad++;else if(st==='warn')warn++;buf+=pend(b)}
+  const tt=tot.Soja+tot['Maíz']+tot.Trigo;
+  $('kpis').innerHTML=`<div class="kpi"><div class="v">${nf(tt)} t</div><div class="l">Soja ${nf(tot.Soja)} · Maíz ${nf(tot['Maíz'])} · Trigo ${nf(tot.Trigo)}</div></div>
+  <div class="kpi"><div class="v">USD ${nf(val/1000)} mil</div><div class="l">Valor estimado del stock</div></div>
+  <div class="kpi"><div class="v" style="color:${bad?'var(--bad)':'inherit'}">${bad} urgentes</div><div class="l">${warn} bolsas en atención</div></div>
+  <div class="kpi"><div class="v">${nf(buf+S.phone.length)}</div><div class="l">Datos sin llegar a la nube (${nf(buf)} en sensores, ${S.phone.length} en celular)</div></div>`;
+  const col={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)',stale:'var(--stale)'};
+  let m=`<svg viewBox="0 0 640 360" role="img" aria-label="Mapa del campo con silobolsas"><defs><pattern id="crop" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#cfe0c4"/><path d="M0 5h10" stroke="#b5cfa6" stroke-width="3"/></pattern><pattern id="crop2" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e9dcae"/><path d="M5 0v10" stroke="#dccb8d" stroke-width="3"/></pattern></defs>
+  <rect width="640" height="360" fill="#d8cfb4"/><rect x="10" y="10" width="380" height="250" fill="url(#crop)" rx="6"/><rect x="410" y="10" width="220" height="340" fill="url(#crop2)" rx="6"/><rect x="10" y="275" width="380" height="75" fill="url(#crop)" rx="6"/>
+  <path d="M0 267H400M400 0V360" stroke="#b9a77c" stroke-width="10"/>
+  <circle cx="70" cy="305" r="345" fill="none" stroke="${S.gw?'#1f4a33':'#d7372b'}" stroke-width="2" stroke-dasharray="8 6" opacity=".7"/>
+  <rect x="40" y="285" width="60" height="40" fill="#f4f1ea" stroke="#6b5a3a"/><path d="M36 287l34-20 34 20" fill="#9c3d2b"/>
+  <path d="M110 330V270" stroke="#333" stroke-width="3"/><circle cx="110" cy="268" r="6" fill="${S.gw?'#e0ac2b':'#d7372b'}"/>
+  <text x="120" y="290" font-size="13" font-weight="700" fill="#1d2a20">Casco + gateway ${S.gw?'(online)':'(caído)'}</text>`;
+  for(const b of S.bags){const st=status(b.id),sel=b.id===S.sel;
+    m+=`<g data-bag="${b.id}" style="cursor:pointer"><rect x="${b.x-6}" y="${b.y-24}" width="112" height="44" fill="transparent"/>${sel?`<rect x="${b.x-5}" y="${b.y-5}" width="110" height="24" rx="12" fill="none" stroke="#1d2a20" stroke-width="2"/>`:''}
+    <rect x="${b.x}" y="${b.y+4}" width="100" height="14" rx="7" fill="#0002"/><rect x="${b.x}" y="${b.y}" width="100" height="14" rx="7" fill="#f7f7f2" stroke="${col[st]}" stroke-width="3"/>
+    ${[22,50,78].map(o=>`<circle cx="${b.x+o}" cy="${b.y+7}" r="3" fill="${b.link==='lora'?'#1f4a33':'#2a6fdb'}"/>`).join('')}
+    <circle cx="${b.x+108}" cy="${b.y-8}" r="6" fill="${col[st]}"/><text x="${b.x}" y="${b.y-6}" font-size="13" font-weight="700" fill="#1d2a20">${b.id} · ${b.grano}</text></g>`}
+  m+='</svg>';$('map').innerHTML=m;
+  $('feed').innerHTML=S.feed.length?S.feed.map(a=>`<div class="al ${a.lvl==='ok'?'':a.lvl}" style="${a.lvl==='ok'?'border-color:var(--ok)':''}"><b>${a.bag}</b> · ${esc(a.msg)}<div class="sub">${fmt(a.t)}</div></div>`).join(''):'<p class="sub">Sin alertas.</p>';
+  $('tbl').innerHTML=S.bags.map(b=>{const st=status(b.id);let mx=0,lt=0;b.nodes.forEach(n=>{const a=S.byNode[n.id]||[];const L=a[a.length-1];if(L){mx=Math.max(mx,L.co2);lt=Math.max(lt,L.t)}});
+    return `<tr data-bag="${b.id}" class="${b.id===S.sel?'sel':''}"><td><b>${b.id}</b></td><td>${b.grano}</td><td class="r">${nf(b.tn)}</td><td class="r">${Math.round((S.t-b.emb)/DAY)}</td><td class="r">${mx?nf(mx):'-'}</td><td>${ago(lt)}</td><td>${b.link==='lora'?'LoRa':'Bluetooth'}</td><td><span class="chip ${st}">${LBL[st]}</span></td></tr>`}).join('');
+  $('fletes').innerHTML=S.fletes.length?`<h3 style="margin-top:16px">Pedidos de flete generados</h3>${S.fletes.map(f=>`<div class="al" style="border-color:var(--gold)"><b>${f.bag}</b> · ${f.tn} t de ${f.grano} hacia ${esc(f.dest)} · ${f.cam} camión(es) · ${fmt(f.t)}</div>`).join('')}`:'';
+  const d=k=>S.cnt[k]-(S.prev[k]||0);
+  const lp=S.bags.filter(b=>b.link==='lora').reduce((s,b)=>s+pend(b),0),bp=S.bags.filter(b=>b.link==='ble').reduce((s,b)=>s+pend(b),0);
+  $('flow').innerHTML=`<div class="nd"><b>Sensores LoRa</b>${lp?`${nf(lp)} lecturas guardadas`:'enviando cada hora'}</div>
+  <div class="ar ${S.gw?(d('lora')>0?'on':''):'cut'}">LoRa, km de alcance<br>${nf(S.cnt.lora)}</div>
+  <div class="nd ${S.gw?'':'down'}"><b>Gateway en el casco</b>${S.gw?'online (Starlink o 4G)':'sin conexión'}</div>
+  <div class="ar ${S.gw&&d('lora')>0?'on':''}">Internet</div>
+  <div class="nd"><b>Nube</b>${nf(S.cloud.size)} lecturas · ${S.cnt.dup} duplicadas descartadas</div>
+  <div class="ar ${d('cloud')>0?'on':''}">reglas de alerta</div>
+  <div class="nd"><b>Tablero + WhatsApp</b>${S.active.size} alertas activas</div>
+  <div class="nd"><b>Sensores Bluetooth</b>${nf(bp)} lecturas guardadas</div>
+  <div class="ar ${d('ble')>0?'on':''}">Bluetooth, al pasar cerca<br>${nf(S.cnt.ble)}</div>
+  <div class="nd ${S.online?'':'down'}"><b>Celular offline-first</b>${S.phone.length} en cola · ${S.online?'con señal':'sin señal'}</div>
+  <div class="ar ${S.online?(d('phone')>0?'on':''):'cut'}">cuando hay señal<br>${nf(S.cnt.phone)}</div>
+  <div class="nd"><b>Nube</b>misma base, sin duplicados</div><div class="ar sp"></div><div class="nd sp"></div>`;
+  S.prev={...S.cnt};
+  $('log').innerHTML=S.log.map(l=>`<div class="${l.src}">[${fmt(l.t)}] ${esc(l.msg)}</div>`).join('');
+  $('clock').textContent=fmt(S.t);
+  $('gwBtn').textContent=S.gw?'Cortar gateway':'Reconectar gateway';
+  $('netBtn').textContent=S.online?'Quitar señal al celular':'Devolver señal al celular';
+  $('chT').textContent=`CO2 dentro de la bolsa ${S.sel}: últimas 96 horas`;
+  drawChart();
+}
+const chs=$('chs');
+function drawChart(){
+  const W=chs.clientWidth,Hh=chs.clientHeight;if(!W||!S)return;
+  const b=S.bags.find(x=>x.id===S.sel);if(!b){chs.innerHTML='';return}
+  const t1=S.t,t0=t1-96*H,p={l:W<520?44:60,r:12,t:12,b:28};
+  const series=b.nodes.map(n=>(S.byNode[n.id]||[]).filter(r=>r.t>=t0));
+  let ymax=14000;series.forEach(s=>s.forEach(r=>{if(r.co2>ymax)ymax=r.co2}));ymax=Math.ceil(ymax/2000)*2000;
+  const X=t=>p.l+(t-t0)/(t1-t0)*(W-p.l-p.r),Y=v=>p.t+(1-v/ymax)*(Hh-p.t-p.b);
+  let s='';
+  for(let v=0;v<=ymax;v+=ymax/4)s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".1"/><text x="${p.l-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="currentColor" opacity=".6">${W<520?Math.round(v/1000)+'k':nf(v)}</text>`;
+  [[12000,'#d7372b'],[8000,'#d9961a'],[1200,'#7f8e96']].forEach(([v,c])=>s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 5"/>`);
+  for(let i=0;i<=4;i++){const t=t0+i*24*H;s+=`<text x="${X(t)}" y="${Hh-8}" font-size="12" text-anchor="${i===0?'start':i===4?'end':'middle'}" fill="currentColor" opacity=".6">${i===4?'ahora':'-'+(4-i)*24+' h'}</text>`}
+  const cl=['#1f4a33','#e0ac2b','#2a6fdb'];
+  series.forEach((sr,i)=>{if(sr.length>1)s+=`<polyline fill="none" stroke="${cl[i]}" stroke-width="2.5" points="${sr.map(r=>X(r.t).toFixed(1)+','+Y(r.co2).toFixed(1)).join(' ')}"/>`;
+    const L=sr[sr.length-1];if(L)s+=`<circle cx="${X(L.t)}" cy="${Y(L.co2)}" r="4" fill="${cl[i]}"/>`});
+  s+=b.nodes.map((n,i)=>`<g><rect x="${p.l+8+i*58}" y="${p.t+2}" width="10" height="10" fill="${cl[i]}"/><text x="${p.l+22+i*58}" y="${p.t+11}" font-size="12" fill="currentColor">S${i+1}</text></g>`).join('');
+  if(series.every(x=>!x.length))s+=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">Sin datos en la nube en las últimas 96 h: hay que descargarlos con el celular</text>`;
+  chs.innerHTML=s;
+}
+const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
+
+function renderAll(force){renderDash();renderPhone(force)}
+function fillEv(){$('evBag').innerHTML=S.bags.map(b=>`<option ${b.id===S.sel?'selected':''}>${b.id}</option>`).join('')}
+function toggleNet(){S.online=!S.online;log('phone',S.online?'El celular recuperó la señal':'El celular se quedó sin señal (lote sin cobertura)');if(S.online)flushPhone();renderAll(false);if(['insp','retiro','alta'].includes(S.screen)){const bar=$('scr').querySelector('.sbar button');if(bar){bar.textContent=S.online?'Con señal':'Sin señal';bar.className=S.online?'':'off'}}}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('#map [data-bag],#tbl [data-bag]');
+  if(g){S.sel=g.dataset.bag;S.screen='ficha';fillEv();renderAll(true);return}
+  const ev=e.target.closest('[data-ev]');
+  if(ev){const b=S.bags.find(x=>x.id===$('evBag').value);if(!b)return;const k=ev.dataset.ev;
+    if(k==='rotura'){b.nodes.forEach(n=>{n.mode='rotura';n.det=0});log('nube',`EVENTO: se rompió ${b.id}. El aire entra y el CO2 empieza a caer.`)}
+    if(k==='det'){const n=b.nodes[1];n.mode='deterioro';log('nube',`EVENTO: el grano de ${b.id} empieza a respirar (humedad): el CO2 sube de a poco.`)}
+    if(k==='mov'){b.nodes[Math.floor(Math.random()*3)].mov=true;log('nube',`EVENTO: un animal pisa ${b.id}. El acelerómetro lo registra en la próxima lectura.`)}
+    if(k==='fix'){b.nodes.forEach(n=>{n.mode='ok';n.det=0});log('nube',`EVENTO: ${b.id} reparada. El CO2 vuelve a su nivel normal.`)}
+    if(b.link==='ble'&&k!=='fix')toast(`${b.id} usa Bluetooth: la nube se va a enterar cuando alguien pase con el celular`);
+    S.sel=b.id;renderAll(false);
+  }
+});
+$('gwBtn').onclick=()=>{S.gw=!S.gw;log('lora',S.gw?'Gateway reconectado: los sensores LoRa mandan lo que guardaron':'Gateway sin internet: los sensores LoRa guardan las lecturas en su memoria');if(S.gw)S.bags.filter(b=>b.link==='lora').forEach(b=>b.nodes.forEach(n=>flushNode(n,'lora')));evalAlerts();renderAll(false)};
+$('netBtn').onclick=toggleNet;
+$('play').onclick=()=>{S.run=!S.run;$('play').textContent=S.run?'Pausar':'Reanudar'};
+$('speed').onchange=e=>{S.speed=+e.target.value};
+$('reset').onclick=()=>{const sp=S.speed;init();S.speed=sp;fillEv();$('play').textContent='Pausar'};
+$('evBag').onchange=e=>{S.sel=e.target.value;renderAll(false)};
+[['pSoja','Soja'],['pMaiz','Maíz'],['pTrigo','Trigo']].forEach(([id,g])=>$(id).addEventListener('input',e=>{S.price[g]=+e.target.value||0;renderDash()}));
+
+setInterval(()=>{
+  if(!S||!S.run)return;
+  S.step={lora:0,buf:0,sample:null};
+  for(let i=0;i<S.speed;i++)hourStep(false);
+  if(S.step.lora)log('lora',`${S.step.lora} lecturas: sensor → LoRa → gateway → nube. Ejemplo: ${JSON.stringify({sensor:S.step.sample.node,co2:S.step.sample.co2,temp:S.step.sample.temp,hr:S.step.sample.hr,bat:S.step.sample.bat,mov:S.step.sample.mov})}`);
+  if(S.step.buf)log('ble',`${S.step.buf} lecturas quedaron guardadas en la memoria de los sensores (sin enlace)`);
+  evalAlerts();renderAll(false);
+},1000);
+
+init();fillEv();
+}
+</script>
+</body>
+</html>
