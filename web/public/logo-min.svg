@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SiloControl">
+  <rect width="512" height="512" rx="112" fill="#1f4a33"/>
+  <!-- Silobolsa -->
+  <rect x="96" y="270" width="320" height="96" rx="48" fill="#f7f4ea"/>
+  <!-- Sensor clavado en la bolsa -->
+  <circle cx="256" cy="270" r="24" fill="#e0ac2b" stroke="#1f4a33" stroke-width="10"/>
+  <!-- Señal -->
+  <g fill="none" stroke="#e0ac2b" stroke-width="22" stroke-linecap="round">
+    <path d="M206 214a70 70 0 0 1 100 0"/>
+    <path d="M166 174a126 126 0 0 1 180 0"/>
+  </g>
+</svg>
