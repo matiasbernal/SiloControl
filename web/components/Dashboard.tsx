@@ -71,7 +71,7 @@ export default function Dashboard({ S, act, onPick }: Props) {
               <i className="dot stale" />
               Sin datos recientes
             </span>
-            <span>Círculo punteado: alcance del gateway LoRa</span>
+            <span>Todas las bolsas dentro del alcance del gateway LoRa</span>
           </div>
         </div>
         <div className="card">
@@ -156,7 +156,7 @@ export default function Dashboard({ S, act, onPick }: Props) {
                     <td className="r">{Math.round((S.t - b.emb) / DAY)}</td>
                     <td className="r">{mx ? nf(mx) : "-"}</td>
                     <td>{ago(lt, S.t)}</td>
-                    <td>{b.link === "lora" ? "LoRa" : "Bluetooth"}</td>
+                    <td>{S.gw ? "LoRa" : "Sin gateway"}</td>
                     <td>
                       <span className={`chip ${st}`}>{LBL[st]}</span>
                     </td>

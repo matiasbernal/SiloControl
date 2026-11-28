@@ -12,8 +12,8 @@ En Argentina se guarda una parte enorme de la cosecha en silobolsas en el campo.
 
 Tres sensores por bolsa miden **CO2, temperatura, humedad, batería y movimiento** una vez por hora.
 
-- Si la bolsa está cerca del casco, los datos viajan solos por **LoRa** a un gateway y de ahí a la nube.
-- Si está lejos, los sensores guardan las lecturas y el **celular las descarga por Bluetooth** al pasar. La app es offline-first: todo queda en cola y se sube solo cuando vuelve la señal, sin duplicados.
+- Los datos viajan solos y en vivo por **LoRa** (km de alcance) a un gateway en el casco, y de ahí a la nube. En la mayoría de los campos un solo gateway cubre todas las bolsas.
+- **Respaldo:** si el gateway se cae (por ejemplo, una tormenta corta la luz o internet), los sensores guardan las lecturas en su memoria y el **celular las descarga por Bluetooth** al pasar cerca. El dato no se pierde. La app es offline-first: todo queda en cola y se sube solo cuando vuelve la señal, sin duplicados.
 
 El productor ve en el celular el estado de cada bolsa, recibe **alertas** (rotura, deterioro, movimiento, batería, días embolsada) y lleva el **stock en toneladas** y su valor estimado.
 
@@ -23,7 +23,7 @@ La clave técnica: cuando una bolsa se rompe entra aire y **el CO2 cae**; cuando
 
 - **App del productor:** lista de bolsas con semáforo, escaneo de QR, ficha con lecturas por sensor, descarga por Bluetooth, inspección con foto, retiro de toneladas y alta de bolsa.
 - **Tablero:** toneladas por grano, valor del stock, mapa del campo con el alcance del gateway, feed de alertas, gráfico de CO2 de 96 h con umbrales, inventario e historial de retiros.
-- **Panel de demo:** pausar y acelerar el tiempo, romper una bolsa, iniciar deterioro, animal sobre la bolsa, cortar el gateway, quitar la señal al celular, diagrama de cómo viaja cada dato y registro del sistema.
+- **Panel de demo:** pausar y acelerar el tiempo, romper una bolsa, iniciar deterioro, animal sobre la bolsa, tormenta que tira el gateway, quitar la señal al celular, diagrama de cómo viaja cada dato y registro del sistema.
 
 Todo corre en el navegador: la nube, los sensores y los datos son **simulados**. No hay backend, login ni WhatsApp real.
 
@@ -37,7 +37,7 @@ Detalle del flujo, el formato del paquete y las reglas de alerta: [`docs/arquite
 
 1. **Tablero:** 8 bolsas, toneladas y valor del stock. B-03 ya tiene alerta por deterioro.
 2. **Rotura:** en el panel de demo, elegir B-01 y "Romper la bolsa". El CO2 cae en el gráfico, la bolsa pasa a urgente y sale el aviso de WhatsApp simulado.
-3. **Sin cobertura:** B-07 no tiene datos en la nube. Quitar la señal, escanear el QR, descargar por Bluetooth y cargar una inspección. Devolver la señal: todo se sube solo, sin duplicados.
+3. **Tormenta:** "Tormenta: se cae el gateway". Los sensores guardan las lecturas y las bolsas se quedan sin datos en la nube. Quitar la señal al celular, escanear el QR de B-07, descargar por Bluetooth y cargar una inspección. Devolver la señal: todo se sube solo. Reconectar el gateway: los sensores mandan lo que faltaba, sin duplicados.
 4. **Stock:** retirar 60 t de una bolsa; bajan las toneladas y el valor del stock.
 5. **Cierre:** hardware (nodo LoRa + gateway) y próximos pasos.
 

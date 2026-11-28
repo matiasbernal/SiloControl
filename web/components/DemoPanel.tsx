@@ -45,8 +45,7 @@ const EVENTS: { k: DemoEvent; label: string; cls?: string }[] = [
 
 export default function DemoPanel({ S, act, onReset }: Props) {
   const d = S.delta;
-  const lp = S.bags.filter((b) => b.link === "lora").reduce((s, b) => s + pend(b), 0);
-  const bp = S.bags.filter((b) => b.link === "ble").reduce((s, b) => s + pend(b), 0);
+  const lp = S.bags.reduce((s, b) => s + pend(b), 0);
 
   return (
     <div className="dash">
@@ -93,7 +92,7 @@ export default function DemoPanel({ S, act, onReset }: Props) {
               act();
             }}
           >
-            {S.gw ? "Cortar gateway" : "Reconectar gateway"}
+            {S.gw ? "Tormenta: se cae el gateway" : "Reconectar gateway"}
           </button>
           <button
             onClick={() => {
@@ -133,8 +132,8 @@ export default function DemoPanel({ S, act, onReset }: Props) {
             {S.active.size} alertas activas
           </div>
           <div className="nd">
-            <b>Sensores Bluetooth</b>
-            {nf(bp)} lecturas guardadas
+            <b>Respaldo: memoria del sensor</b>
+            {S.gw ? "sin uso (gateway online)" : `${nf(lp)} lecturas guardadas`}
           </div>
           <div className={`ar ${d.ble > 0 ? "on" : ""}`}>
             Bluetooth, al pasar cerca

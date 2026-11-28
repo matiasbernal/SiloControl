@@ -234,9 +234,9 @@ export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed =
     mkBag("B-03", "Maíz", 240, 14.6, 60, 290, 86, "lora", 9),
     mkBag("B-04", "Maíz", 230, 13.9, 58, 290, 134, "lora", 9),
     mkBag("B-05", "Trigo", 180, 13.5, 150, 210, 210, "lora", 25),
-    mkBag("B-06", "Soja", 205, 12.9, 40, 500, 60, "ble", 4),
-    mkBag("B-07", "Maíz", 220, 14.0, 190, 500, 170, "ble", 12),
-    mkBag("B-08", "Trigo", 160, 13.2, 20, 500, 280, "ble", 3),
+    mkBag("B-06", "Soja", 205, 12.9, 40, 500, 60, "lora", 4),
+    mkBag("B-07", "Maíz", 220, 14.0, 190, 500, 170, "lora", 12),
+    mkBag("B-08", "Trigo", 160, 13.2, 20, 500, 280, "lora", 3),
   ];
   const b3 = S.bags[2].nodes[1];
   b3.mode = "deterioro";
@@ -252,7 +252,7 @@ export function createSim(price: Record<Grain, number> = DEFAULT_PRICES, speed =
   log(
     S,
     "nube",
-    "Sistema iniciado. 8 bolsas, 24 sensores. Las bolsas B-06 a B-08 están fuera del alcance LoRa: sus datos esperan al celular.",
+    "Sistema iniciado. 8 bolsas, 24 sensores. Todas dentro del alcance del gateway LoRa. Bluetooth queda de respaldo si el gateway se cae.",
   );
   S.prev = { ...S.cnt };
   return S;
@@ -448,7 +448,7 @@ export function evalAlerts(S: SimState) {
         "stale",
         "stale",
         `${lastT ? "Sin datos en la nube " + ago(lastT, now) : "Todavía sin datos en la nube"}${
-          b.link === "ble" ? ": pasar con el celular para descargar" : ": revisar el gateway"
+          S.gw ? ": revisar los sensores" : ": gateway caído, pasar con el celular y descargar por Bluetooth"
         }`,
       );
     const d = (now - b.emb) / DAY;
@@ -522,7 +522,7 @@ export function tick(S: SimState) {
         mov: smp.mov,
       })}`,
     );
-  if (S.step.buf) log(S, "ble", `${S.step.buf} lecturas quedaron guardadas en la memoria de los sensores (sin enlace)`);
+  if (S.step.buf) log(S, "ble", `${S.step.buf} lecturas quedaron guardadas en la memoria de los sensores (gateway caído)`);
   evalAlerts(S);
 }
 
@@ -556,7 +556,7 @@ export function toggleGw(S: SimState) {
     "lora",
     S.gw
       ? "Gateway reconectado: los sensores LoRa mandan lo que guardaron"
-      : "Gateway sin internet: los sensores LoRa guardan las lecturas en su memoria",
+      : "Tormenta: el gateway se cayó. Los sensores LoRa guardan las lecturas en su memoria (hasta 3000 cada uno)",
   );
   if (S.gw) S.bags.filter((b) => b.link === "lora").forEach((b) => b.nodes.forEach((n) => flushNode(S, n, "lora")));
   evalAlerts(S);
@@ -589,7 +589,7 @@ export function fireEvent(S: SimState, bagId: string, k: DemoEvent) {
     });
     log(S, "nube", `EVENTO: ${b.id} reparada. El CO2 vuelve a su nivel normal.`);
   }
-  if (b.link === "ble" && k !== "fix")
-    toast(S, `${b.id} usa Bluetooth: la nube se va a enterar cuando alguien pase con el celular`);
+  if (!S.gw && k !== "fix")
+    toast(S, `Gateway caído: la nube se va a enterar de ${b.id} cuando vuelva o cuando alguien pase con el celular`);
   S.sel = b.id;
 }

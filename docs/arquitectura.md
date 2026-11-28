@@ -6,16 +6,18 @@
  Silobolsa (3 nodos, uno cada ~20 m)
    │  CO2 · temperatura · humedad · batería · acelerómetro, una lectura por hora
    │
-   ├── dentro del alcance ──► LoRa 915 MHz ──► Gateway en el casco ──► WiFi (Starlink/4G) ──► Nube
-   │                          (km de alcance)   confirma con ACK          POST HTTP
+   ├── normal (en vivo) ──► LoRa 915 MHz ──► Gateway en el casco ──► WiFi (Starlink/4G) ──► Nube
+   │                        (km de alcance)   confirma con ACK          POST HTTP
    │
-   └── fuera del alcance ───► guarda en flash (hasta 3000 lecturas)
-                               │
-                               └─► Bluetooth al pasar con el celular ──► cola offline en el celular ──► Nube
-                                                                          (se sube sola al volver la señal)
+   └── gateway caído ─────► guarda en flash (hasta 3000 lecturas por sensor)
+       (tormenta, sin luz    │   ├─► al volver el gateway, reenvía todo por LoRa
+        o sin internet)      │   └─► respaldo: Bluetooth al pasar con el celular ──► cola offline ──► Nube
+                                                                     (se sube sola al volver la señal)
 
  Nube: deduplica por sensor@t · evalúa reglas de alerta · tablero web · aviso por WhatsApp
 ```
+
+**LoRa es el canal principal:** con la antena del gateway en altura, un solo gateway cubre en general todas las bolsas del campo. Si algún lote queda lejos, se suma un repetidor LoRa solar. **Bluetooth es el respaldo:** el ESP32 del nodo ya lo trae, así que no agrega costo, y permite sacar los datos aunque el gateway esté caído.
 
 El QR pegado en la bolsa nunca cambia: solo contiene el link fijo `silocontrol.app/b/<ID>`. Los datos viven en la nube; el QR solo identifica la bolsa.
 
@@ -67,4 +69,4 @@ Las alertas urgentes se mandan por WhatsApp al productor (en la demo, simulado).
 
 ## La simulación
 
-`web/lib/sim.ts` reproduce todo el sistema en el navegador: 8 bolsas con 3 sensores cada una (B-01 a B-05 por LoRa, B-06 a B-08 por Bluetooth), una lectura por sensor por hora, deterioro (el CO2 objetivo sube 320 ppm por hora), rotura (el CO2 cae hacia 470 ppm), gateway caído, celular sin señal y la cola offline. No hay backend, base de datos ni login.
+`web/lib/sim.ts` reproduce todo el sistema en el navegador: 8 bolsas con 3 sensores cada una, todas dentro del alcance del gateway LoRa, una lectura por sensor por hora, deterioro (el CO2 objetivo sube 320 ppm por hora), rotura (el CO2 cae hacia 470 ppm), tormenta que tira el gateway (respaldo por Bluetooth), celular sin señal y la cola offline. No hay backend, base de datos ni login.

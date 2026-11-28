@@ -7,8 +7,8 @@
 // Ciclo: se despierta cada hora (o por interrupción del acelerómetro), mide CO2,
 // temperatura, humedad, batería y movimiento, y transmite por LoRa punto a punto
 // en 915 MHz. Si el gateway no confirma, guarda la lectura en flash y la reintenta
-// en el próximo ciclo. Si la bolsa está fuera de alcance, el celular descarga
-// lo guardado por Bluetooth (BLE) al pasar cerca.
+// en el próximo ciclo. Respaldo: si el gateway está caído (tormenta, sin luz o
+// sin internet), el celular descarga lo guardado por Bluetooth (BLE) al pasar cerca.
 //
 // Paquete (el mismo JSON que muestra la simulación):
 //   { "sensor": "B-07-S2", "t": 1796374800, "co2": 3851, "temp": 21.1, "hr": 62, "bat": 87, "mov": false }
@@ -145,7 +145,7 @@ void setup() {
     flushQueue();
     LoRa.sleep();
   }
-  // Sin gateway: la lectura queda en flash. El celular la descarga por BLE
+  // Gateway caído: la lectura queda en flash. Se reenvía cuando vuelva, o el celular la descarga por BLE
   // (servicio GATT no incluido en este sketch).
 
   esp_sleep_enable_ext0_wakeup(ACCEL_INT_PIN, 1);

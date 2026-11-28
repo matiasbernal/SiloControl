@@ -111,7 +111,7 @@ export default function PhoneApp({ S, act }: Props) {
                   {x.id} · {x.grano}
                 </b>
                 <span className="sub">
-                  {nf(x.tn)} t · {x.link === "lora" ? "LoRa" : "Bluetooth"}
+                  {nf(x.tn)} t · {S.gw ? "LoRa en vivo" : "gateway caído"}
                   {p ? ` · ${p} lecturas en el sensor` : ""}
                 </span>
               </span>
@@ -236,7 +236,7 @@ export default function PhoneApp({ S, act }: Props) {
               }, 700);
             }}
           >
-            {connecting ? "Conectando…" : "Conectar por Bluetooth y descargar"}
+            {connecting ? "Conectando…" : "Descargar por Bluetooth (respaldo)"}
           </button>
         )}
         <div className="row2">
@@ -250,7 +250,7 @@ export default function PhoneApp({ S, act }: Props) {
             <dt>Última inspección</dt>
             <dd>{ago(b.insp, S.t)}</dd>
             <dt>Enlace de sensores</dt>
-            <dd>{b.link === "lora" ? "LoRa (automático)" : "Bluetooth (al pasar)"}</dd>
+            <dd>LoRa en vivo · Bluetooth de respaldo</dd>
             <dt>Batería mínima</dt>
             <dd>{Math.min(...b.nodes.map((n) => Math.round(n.bat)))}%</dd>
             <dt>Valor estimado</dt>
@@ -343,11 +343,10 @@ export default function PhoneApp({ S, act }: Props) {
               <input id="aH" name="hum" type="number" step="0.1" defaultValue={13} required />
             </div>
           </div>
-          <label htmlFor="aL">Sensores</label>
-          <select id="aL" name="link">
-            <option value="ble">Bluetooth (lote lejos del casco)</option>
-            <option value="lora">LoRa (dentro del alcance)</option>
-          </select>
+          <input type="hidden" name="link" value="lora" />
+          <div className="sub" style={{ marginTop: 10 }}>
+            Se instalan 3 sensores LoRa. Mandan solos al gateway del casco.
+          </div>
           <button className="pri big" type="submit">
             Guardar y generar QR
           </button>

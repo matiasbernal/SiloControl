@@ -20,16 +20,18 @@ export default function FieldMap({ S, onPick }: { S: SimState; onPick: (id: stri
       <rect x="410" y="10" width="220" height="340" fill="url(#crop2)" rx="6" />
       <rect x="10" y="275" width="380" height="75" fill="url(#crop)" rx="6" />
       <path d="M0 267H400M400 0V360" stroke="#b9a77c" strokeWidth="10" />
-      <circle
-        cx="70"
-        cy="305"
-        r="345"
-        fill="none"
-        stroke={S.gw ? "#1f4a33" : "#d7372b"}
-        strokeWidth="2"
-        strokeDasharray="8 6"
-        opacity=".7"
-      />
+      {/* Ondas de radio del gateway: cubre todas las bolsas. Tachadas si se cae. */}
+      {[18, 32, 46].map((r) => (
+        <path
+          key={r}
+          d={`M${110 - r * 0.7} ${268 - r * 0.7}A${r} ${r} 0 0 1 ${110 + r * 0.7} ${268 - r * 0.7}`}
+          fill="none"
+          stroke={S.gw ? "#1f4a33" : "#d7372b"}
+          strokeWidth="2.5"
+          strokeDasharray={S.gw ? undefined : "4 4"}
+          opacity=".8"
+        />
+      ))}
       <rect x="40" y="285" width="60" height="40" fill="#f4f1ea" stroke="#6b5a3a" />
       <path d="M36 287l34-20 34 20" fill="#9c3d2b" />
       <path d="M110 330V270" stroke="#333" strokeWidth="3" />
